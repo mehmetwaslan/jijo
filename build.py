@@ -106,9 +106,10 @@ def media(name):
 
 # ---------------------------------------------------------------- home
 home_hero = f'''<div class="hm-hero">
+  <a class="hm-news" href="{u('story')}" aria-label="Jijo Coffee opens in London in 2027. Read our story"><div aria-hidden="true"><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span></div></a>
   <video autoplay muted loop playsinline preload="metadata" poster="{media('hero.jpg')}" aria-hidden="true"><source src="{media('hero.mp4')}" type="video/mp4"></video>
-  <div class="hm-copy"><p class="k">SPECIALTY COFFEE. LONDON.</p><p class="big">BREWING FOR<br>THE COMMUNITY</p>
-  <p class="s">Careful coffee, fresh pastries and a calm room to sit in. {OPENING}</p></div>
+  <div class="hm-copy mid"><p class="k">SPECIALTY COFFEE &middot; LONDON</p><p class="big">Brewing for the community</p>
+  <p class="s">Careful coffee, fresh pastries and a calm room to sit in. {OPENING}</p></div>{SCRL}
 </div>'''
 
 cards = [
@@ -133,7 +134,7 @@ home = f'''
   <p class="sv-links c pjb"><a class="sv-all" href="{u('menu')}">Full menu <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 
-<div class="hm-green"><p>CURIOUS WHAT WE WILL BE POURING?</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
+<div class="hm-green hog-on"><img class="hogw" src="{u('assets/hedgehog.svg')}" alt="" width="92" height="48" loading="lazy"><p>CURIOUS WHAT WE WILL BE POURING?</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
 
 <section class="hm-split">
   <div class="img"><img src="{media('jijo-logo-takeaway-cup.webp')}" alt="Hands holding a Jijo Coffee takeaway cup with the hedgehog logo" width="1536" height="1024" loading="lazy"></div>
@@ -214,6 +215,7 @@ menu = f'''
   <div class="mcol">{mgroup(MENU[0])}{mgroup(MENU[3])}</div>
   <div class="mcol">{mgroup(MENU[1])}{mgroup(MENU[2])}{mgroup(MENU[4])}</div>
 </section>
+<p class="hogline"><img src="{u('assets/hedgehog.svg')}" alt="" width="110" height="58" loading="lazy"></p>
 <p class="mnote">Oat, soy and other plant-based milks are available for every drink. Please tell us about any allergies before you order. Prices are our opening guide and include VAT.</p>
 '''
 page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand-brewed filter coffee, matcha and iced drinks, loose-leaf tea, fresh pastries and sandwiches.', menu,
@@ -371,7 +373,7 @@ if JOURNAL:
              f'<script type="application/ld+json">{ld}</script><script type="application/ld+json">{ld2}</script>')
 
 # ---------------------------------------------------------------- 404, robots, sitemap
-page('404', 'Page not found | Jijo Coffee', 'This page could not be found.', f'<section class="sec"><p class="note">That page is not here. <a class="link" href="{u()}">Go back home</a>.</p></section>',
+page('404', 'Page not found | Jijo Coffee', 'This page could not be found.', f'<section class="sec"><p class="hogline big"><img src="{u("assets/hedgehog.svg")}" alt="The Jijo hedgehog" width="260" height="137"></p><p class="note" style="text-align:center">That page is not here. <a class="link" href="{u()}">Go back home</a>.</p></section>',
      small_hero('404', 'Nothing brewing here', 'The page you were looking for does not exist.'))
 
 with open(os.path.join(OUT, 'robots.txt'), 'w') as f:

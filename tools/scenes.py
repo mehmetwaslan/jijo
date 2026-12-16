@@ -32,6 +32,14 @@ def lemon(x, y, r):
     return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#f7e27a" stroke="{INK}" stroke-width="2.4"/><circle cx="{x}" cy="{y}" r="{r*.68:.1f}" fill="#fbf0b0"/>'
             + ''.join(P(f'M{x} {y} L{x+r*.68*dx:.1f} {y+r*.68*dy:.1f}', None, 1.2) for dx, dy in ((1, 0), (.5, .87), (-.5, .87), (-1, 0), (-.5, -.87), (.5, -.87))))
 
+HOG = re.sub(r'^<svg[^>]*>|</svg>$', '', open(os.path.join(OUT, '..', 'hedgehog.svg')).read().strip())
+def hog(x, y, w, flip=False):
+    """the logo hedgehog standing with its feet at (x..x+w, y)"""
+    k = w / 296.0
+    body = f'<path d="M78 204 C70 150 120 108 178 109 C214 110 244 128 262 150 L322 187 L288 207 Z" fill="{PAPER}"/>' + HOG
+    if flip: return f'<g transform="translate({x + w} {y - 219 * k}) scale({-k} {k}) translate(-35.6 0)">{body}</g>'
+    return f'<g transform="translate({x - 35.6 * k} {y - 219 * k}) scale({k})">{body}</g>'
+
 S = {}
 # espresso bar: machine pulling a shot, milk poured into a flat white, a small jug beside it
 S['espresso-bar'] = scene(
@@ -60,6 +68,7 @@ S['espresso-bar'] = scene(
     # small jug on the right
     + P('M338 222 L341 262 C348 268 366 268 373 262 L376 222 Z', STEEL, 2.8) + P(M.ell(357, 222, 19, 5.4), '#f3efe8', 2.8)
     + P('M338 224 C331 222 327 227 330 233', None, 2.6) + P('M375 232 C386 232 388 246 384 253 C381 258 376 259 373 258', None, 2.8)
+    + hog(22, 268, 62)
 )
 # brew bar: gooseneck kettle pouring into a V60, a Chemex and two glasses of filter coffee
 S['brew-bar'] = scene(
@@ -72,6 +81,7 @@ S['brew-bar'] = scene(
     + col('M354 66 C386 60 392 96 362 100', INK, 9) + col('M354 66 C386 60 392 96 362 100', DARK, 4.5) + hand(392, 76, 6, .8)
     # two glasses in front
     + glass(286, 214, 40, 52, '#96582f', .38) + glass(326, 236, 36, 44, '#96582f', .42)
+    + hog(14, 290, 56)
 )
 # signature drinks: lemonade, a shot, a latte, and matcha being poured
 matcha_cup = M.hot(57, 46, 31, 11.5, 90, 20, '#8fae4c', P(M.ell(57, 46.5, 13, 4), '#dfe8b9', stroke=False) + M.heart(57, 46.8, .9, '#8fae4c'), sauc=False)
@@ -84,6 +94,7 @@ S['signature-drinks'] = scene(
     + P('M322 60 C314 58 309 63 312 70', None, 3) + '</g>'
     + hand(384, 92, -6, .86)
     + icon('latte', 128, 158, 1.2)
+    + hog(318, 268, 60, flip=True)
 )
 # tea bar: glass teapot, two cups of tea, lemon slices
 tea_cup = M.hot(56, 47, 30, 10, 91, 18, '#c9812f', P(M.ell(54, 46.5, 10, 2.6), '#dd9c4c', stroke=False), sauc=True)
@@ -93,7 +104,8 @@ S['tea-bar'] = scene(
     + P('M40 134 C30 130 24 136 28 146', None, 3) + P('M88 148 C102 148 104 170 96 180 C92 184 88 184 86 182', None, 3)
     + icon('loose-leaf-tea', 96, 60, 1.9)
     + put(tea_cup, 0, 150, 1.22) + put(tea_cup, 262, 150, 1.22)
-    + P(M.ell(200, 266, 50, 12), PAPER, 2.8) + lemon(182, 260, 15) + lemon(206, 264, 15) + lemon(226, 257, 13)
+    + P(M.ell(214, 262, 50, 12), PAPER, 2.8) + lemon(196, 256, 15) + lemon(220, 260, 15) + lemon(240, 253, 13)
+    + hog(150, 296, 50, flip=True)
 )
 import xml.dom.minidom
 for k, v in S.items():

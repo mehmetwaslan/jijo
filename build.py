@@ -16,7 +16,7 @@ OPENING = 'Opening in London in 2027'
 import json
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
 JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
-NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences')] + ([('Journal', 'journal')] if JOURNAL else [])
+NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
 
 
 def u(path=''):
@@ -75,17 +75,20 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
     path = os.path.join(OUT, 'index.html' if slug == '' else slug + '.html')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(head + (hero or '') + '<main class="hm">' + body + '</main>' + foot)
+        f.write(head + (hero or '') + '<main class="hm" id="main-start">' + body + '</main>' + foot)
 
 
 def exists(rel):
     return os.path.exists(os.path.join(OUT, rel))
 
 
-def small_hero(eyebrow, title, sub, img=None, alt='', pos='50% 50%'):
+SCRL = '<a class="scrl" href="#main-start" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>'
+
+
+def small_hero(eyebrow, title, sub, img=None, alt='', pos='50% 50%', strip=''):
     if img and exists(img):
         return f'''<div class="hero cover tall full" style="--pos:{pos}"><img src="{u(img)}" alt="{html.escape(alt)}" width="1536" height="1024" fetchpriority="high">
-  <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>
+  <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>{strip}{SCRL}
 </div>'''
     return f'''<div class="hero tall plain">
   <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>
@@ -207,7 +210,8 @@ menu = f'''
 <p class="mnote">Oat, soy and other plant-based milks are available for every drink. Please tell us about any allergies before you order. Prices are our opening guide and include VAT.</p>
 '''
 page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand-brewed filter coffee, matcha and iced drinks, loose-leaf tea, fresh pastries and sandwiches.', menu,
-     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu.webp', 'Turkish coffee poured from a copper cezve beside pistachio baklava, from the Jijo Coffee menu'), 'menu')
+     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu.webp', 'Turkish coffee poured from a copper cezve beside pistachio baklava, from the Jijo Coffee menu',
+                strip='<nav class="ct-strip mstrip" aria-label="Menu sections">' + ''.join(f'<a href="#{g[0]}">{g[1]}</a>' for g in MENU) + '</nav>'), 'menu')
 
 # ---------------------------------------------------------------- story
 story = f'''
@@ -268,13 +272,31 @@ exp = f'''
   <div class="hm-h2"><h2>Art on the Walls</h2>
   <p>The walls belong to local artists. A new show goes up every few weeks, each with an opening evening, and the work is for sale directly from the artist.</p></div>
 </section>
-<section class="hm-feat v2" id="shelf">
-  <div class="hm-h2"><h2>The Shelf</h2>
-  <p>The coffees we serve, bagged to take home, whole or ground for your brewer. Beside them: hedgehog mugs, V60 kits, and prints and totes made with the artists who show on our walls.</p></div>
-</section>
 '''
-page('experiences', 'Experiences | Jijo Coffee, London', 'Home-brewing workshops, coffee tastings and rotating exhibitions by local artists at Jijo Coffee in London, plus beans and mugs to take home.', exp,
+page('experiences', 'Experiences | Jijo Coffee, London', 'Home-brewing workshops, coffee tastings and rotating exhibitions by local artists at Jijo Coffee in London.', exp,
      small_hero('Experiences', 'More than a cup', 'Tastings, workshops and art, all in one room.', 'assets/media/hero-experiences.webp', 'Coffee blooming in a V60 filter during a Jijo Coffee brewing workshop'), 'experiences')
+
+# ---------------------------------------------------------------- shop
+PRODUCTS = [
+    ('coffee-bag', 'House Espresso', 'Whole bean or ground &middot; 250 g &middot; &pound;11', 'Line drawing of a Jijo Coffee house espresso bag with the hedgehog logo'),
+    ('coffee-bag-origin', 'Single Origin Filter', 'Changes with the season &middot; 250 g &middot; &pound;13', 'Line drawing of a Jijo Coffee single origin filter coffee bag'),
+    ('mug', 'Hedgehog Mug', 'Stoneware, 300 ml &middot; &pound;14', 'Line drawing of a Jijo Coffee stoneware mug with the hedgehog logo'),
+    ('v60-kit', 'V60 Starter Kit', 'Dripper, server and 40 papers &middot; &pound;32', 'Line drawing of a V60 dripper on a glass server from the Jijo Coffee shop'),
+    ('tote', 'Hedgehog Tote', 'Heavy cotton &middot; &pound;12', 'Line drawing of a Jijo Coffee cotton tote bag with the hedgehog logo'),
+    ('print', 'Artist Prints', 'By the artists on our walls &middot; from &pound;25', 'Line drawing of a framed hedgehog print sold at Jijo Coffee'),
+]
+pcards = ''.join(f'<div class="card pcard"><img src="{u('assets/shop/' + f + '.svg')}" alt="{alt}" width="800" height="800" loading="lazy"><b>{n}</b><small>{d}</small></div>' for f, n, d, alt in PRODUCTS)
+shop = f'''
+<section class="hm-feat v2">
+  <div class="hm-h2"><h2>Something to Take Home</h2>
+  <p>The coffees we serve, bagged the week they are roasted, and a small shelf of things that make a morning easier. Everything here will be on the shelf from opening day.</p></div>
+</section>
+<section class="related"><div class="rel-head"><h2>Delivered Fresh</h2><div class="rel-text"><p>Prices are our opening guide. Online orders will follow once the shop is open.</p></div></div>
+<div class="cards three">{pcards}</div></section>
+<div class="hm-green"><p>THE SHELF OPENS WITH THE SHOP IN 2027</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
+'''
+page('shop', 'Shop | Coffee beans, mugs and brewing gear | Jijo Coffee, London', 'Coffee beans, hedgehog mugs, V60 kits, totes and artist prints from Jijo Coffee, on the shelf when the London shop opens in 2027.', shop,
+     small_hero('Shop', 'Something to take home', 'Beans, mugs and things made with local artists.', 'assets/media/hero-shop.webp', 'Cold brew drip tower on the counter at Jijo Coffee, one of the brewers sold in the shop'), 'shop')
 
 # ---------------------------------------------------------------- journal
 SHORT = {

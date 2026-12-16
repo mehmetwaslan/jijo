@@ -138,35 +138,70 @@ home = f'''
 page('', 'Jijo Coffee | Specialty coffee shop opening in London', 'Jijo is a specialty coffee shop opening in London in 2027: careful espresso and filter coffee, matcha, fresh pastries and a calm place to sit.', home, home_hero)
 
 # ---------------------------------------------------------------- menu
-def mlist(items):
-    return '<ul class="mlist">' + ''.join(f'<li><b>{n}</b><span>{d}</span></li>' for n, d in items) + '</ul>'
+# Layout follows the old site's menu: two columns, a line under each group title, name + price, a line of copy, diet tags.
+# Coffee, pastry and sandwich prices are the business plan's averages rounded to menu prices.
+V, VG = 'Vegetarian', 'Vegan'
+MENU = [
+ ('espresso', 'Espresso bar', 'Eternal love for coffee', [
+  ('Espresso', 'We all come from it.', [('Single', '3.20'), ('Double', '3.60')], []),
+  ('Americano', 'Espresso, but with commitment issues. Just add water, and suddenly it is ready to stay a while.', '4.10', [VG]),
+  ('Cortado', 'Espresso that has found its soulmate: milk. Short, sweet and never too much.', '4.20', []),
+  ('Flat white', 'A double shot under a thin layer of silky milk. The one to order when you want to taste the coffee.', '4.60', []),
+  ('Latte', 'More milk, more time. Hot or iced.', '4.50', []),
+  ('Cappuccino', 'Thirds, the classic way: espresso, milk and a proper foam.', '4.50', []),
+  ('Mocha', 'Espresso and real chocolate, for the days that need both.', '4.90', []),
+ ]),
+ ('brew', 'Brew bar', 'One cup at a time', [
+  ('V60', 'Poured by hand over a single origin. Takes three minutes and is worth all of them.', '5.00', [VG]),
+  ('Chemex', 'A clean, bright pot to share between two.', '8.00', [VG]),
+  ('AeroPress', 'Full-bodied and quick, the travelling brewer\'s favourite.', '4.80', [VG]),
+  ('Batch brew', 'Today\'s filter, ready when you are in a hurry.', '3.80', [VG]),
+  ('Cold brew', 'Steeped slowly overnight, served over ice.', '4.80', [VG]),
+ ]),
+ ('signature', 'Signature drinks', 'Hot and cold', [
+  ('Matcha latte', 'Ceremonial-grade matcha whisked to order. Hot or iced.', '5.20', []),
+  ('Iced latte', 'On the menu all year, whatever the London weather says.', '5.20', []),
+  ('Hot chocolate', 'Made with real chocolate, not powder.', '4.20', [V]),
+  ('Lemonade', 'Pressed lemons, a little mint, a lot of ice.', '4.00', [VG]),
+  ('Smoothie', 'Fruit, blended to order.', '5.20', [VG]),
+ ]),
+ ('tea', 'Tea bar', 'Loose leaf, properly brewed', [
+  ('Loose-leaf tea', 'Black, green or oolong, served in a pot.', '3.60', [VG]),
+  ('Herbal infusion', 'Caffeine-free and calming.', '3.60', [VG]),
+  ('Iced tea', 'Brewed in-house, lightly sweetened.', '3.80', [VG]),
+ ]),
+ ('food', 'Something to eat', 'Fresh and tasty', [
+  ('Croissant', 'Baked every morning. Butter, and plenty of it.', '3.90', [V]),
+  ('Cinnamon roll', 'Soft, sticky and best eaten warm.', '4.70', [V]),
+  ('Simit', 'The sesame ring of Istanbul mornings. Crisp outside, chewy inside.', '3.50', [VG]),
+  ('B&ouml;rek', 'Layers of thin pastry with cheese or spinach.', '5.50', [V]),
+  ('Baklava', 'Pistachio, butter and syrup. Two pieces and a strong coffee.', '4.50', [V]),
+  ('Sandwiches', 'Made the same day on fresh bread.', [('Cheese', '6.20'), ('Chicken', '6.10'), ('Veggie', '5.40')], []),
+ ]),
+]
+
+
+def mitem(n, d, price, tags):
+    if isinstance(price, list):
+        top = ''
+        sizes = '<dl>' + ''.join(f'<div><dt>{a}</dt><dd>&pound;{b}</dd></div>' for a, b in price) + '</dl>'
+    else:
+        top = f'<span class="pr">&pound;{price}</span>'
+        sizes = ''
+    t = '<p class="ch">' + ''.join(f'<i>{x}</i>' for x in tags) + '</p>' if tags else ''
+    return f'<li><div class="mh"><b>{n}</b>{top}</div><p>{d}</p>{sizes}{t}</li>'
+
+
+def mgroup(g):
+    return f'<div class="mgroup" id="{g[0]}"><h2>{g[1]}</h2><p class="msub">{g[2]}</p><ul class="mlist">' + ''.join(mitem(*i) for i in g[3]) + '</ul></div>'
+
 
 menu = f'''
-<section class="sec">
-  <p class="note">This is the menu we are opening with. Prices will be published before opening day.</p>
-
-  <div class="mgroup" id="espresso"><p class="label">Espresso bar</p>{mlist([
-    ('Espresso', 'Single or double'), ('Americano', 'Hot or iced'), ('Flat white', 'Double shot, silky milk'),
-    ('Latte', 'Hot or iced'), ('Cappuccino', 'Classic, with a proper foam'), ('Cortado', 'Short and balanced'),
-    ('Macchiato', 'Espresso marked with milk'), ('Mocha', 'Espresso and real chocolate')])}</div>
-
-  <div class="mgroup" id="brew"><p class="label">Brew bar</p>{mlist([
-    ('V60', 'Hand-poured, one cup at a time'), ('Chemex', 'To share'), ('AeroPress', 'Clean and full-bodied'),
-    ('Batch brew', 'Ready when you are in a hurry'), ('Cold brew', 'Steeped slowly, served over ice')])}</div>
-
-  <div class="mgroup" id="signature"><p class="label">Signature drinks</p>{mlist([
-    ('Matcha latte', 'Hot or iced'), ('Iced latte', 'All year round'), ('Seasonal special', 'Changes with the weather'),
-    ('Hot chocolate', 'Made with real chocolate'), ('Smoothies and lemonades', 'Made to order')])}</div>
-
-  <div class="mgroup" id="tea"><p class="label">Tea bar</p>{mlist([
-    ('Loose-leaf teas', 'Black, green and oolong'), ('Herbal infusions', 'Caffeine-free'), ('Iced tea', 'Brewed in-house')])}</div>
-
-  <div class="mgroup" id="food"><p class="label">Something to eat</p>{mlist([
-    ('Croissants and pastries', 'Baked fresh every morning'), ('Turkish pastries', 'Savoury and sweet'),
-    ('Sandwiches', 'Made the same day'), ('Cakes and cookies', 'For the afternoon')])}</div>
-
-  <p class="note">Oat, soy and other plant-based milks are available for every drink. Please tell us about any allergies before you order.</p>
+<section class="menu2">
+  <div class="mcol">{mgroup(MENU[0])}{mgroup(MENU[3])}</div>
+  <div class="mcol">{mgroup(MENU[1])}{mgroup(MENU[2])}{mgroup(MENU[4])}</div>
 </section>
+<p class="mnote">Oat, soy and other plant-based milks are available for every drink. Please tell us about any allergies before you order. Prices are our opening guide and include VAT.</p>
 '''
 page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand-brewed filter coffee, matcha and iced drinks, loose-leaf tea, fresh pastries and sandwiches.', menu,
      small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu.webp', 'Croissants and pastries on the counter at Jijo Coffee'), 'menu')

@@ -46,7 +46,7 @@ def page(slug, title, desc, body, hero=None, current=None):
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="{u()}" aria-label="{SITE} home"><img src="{u('assets/logo.svg')}" alt="{SITE} logo: a hand-drawn hedgehog above the word jijo" width="112" height="112"></a>
+  <a class="brand" href="{u()}" aria-label="{SITE} home"><img src="{u('assets/logo-lines.svg')}" alt="{SITE} logo: a hand-drawn hedgehog above the word jijo" width="112" height="112"></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="pill" id="nav">{nav}</nav>
 </header>
@@ -94,12 +94,10 @@ home_hero = f'''<section class="hero hero-full">
 </section>'''
 
 tiles = [
-    ('Espresso bar', 'Hot and iced', 'espresso.jpg', 'Barista pulling an espresso shot at the Jijo espresso bar', 'menu#espresso'),
-    ('Brew bar', 'V60, Chemex, batch', 'brewing.jpg', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
-    ('Signature drinks', 'Matcha, iced, seasonal', 'signature.png', 'Jijo signature drinks: matcha and iced coffee', 'menu#signature'),
-    ('Tea bar', 'Loose leaf and herbal', 'tea.png', 'Loose-leaf tea served at the Jijo tea bar', 'menu#tea'),
-    ('Something to eat', 'Baked and delivered fresh', 'eat.png', 'Fresh pastries and sandwiches at Jijo Coffee', 'menu#food'),
-    ('Something to take home', 'Beans, mugs, prints', 'buy.png', 'Jijo Coffee beans, mugs and prints to take home', 'shop'),
+    ('Espresso bar', 'Hot and iced', 'espresso.webp', 'Milk being poured into a flat white at the Jijo espresso bar', 'menu#espresso'),
+    ('Brew bar', 'V60, Chemex, batch', 'brewing.webp', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
+    ('Signature drinks', 'Matcha, iced, seasonal', 'signature.webp', 'Jijo signature drinks: matcha latte, iced coffee and lemonade', 'menu#signature'),
+    ('Tea bar', 'Loose leaf and herbal', 'tea.webp', 'Loose-leaf tea served in a glass pot at the Jijo tea bar', 'menu#tea'),
 ]
 tile_html = ''.join(
     f'<a class="tile reveal" href="{u(h)}"><span class="tile-img"><img src="{media(img)}" alt="{alt}" loading="lazy" width="600" height="750"></span>'
@@ -124,9 +122,6 @@ home = f'''
 </section>
 
 <section class="band reveal">
-  <video class="band-media" autoplay muted loop playsinline preload="none" poster="{media('band.jpg')}" aria-hidden="true">
-    <source src="{media('band.mp4')}" type="video/mp4">
-  </video>
   <div class="band-in">
     <img src="{u('assets/mark.svg')}" alt="" width="92" height="92">
     <h2>Jijo means hedgehog</h2>

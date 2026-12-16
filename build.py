@@ -24,7 +24,7 @@ def u(path=''):
 
 
 def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
-    nav = ''.join('<a href="%s"%s>%s</a>' % (u(s), ' aria-current="page"' if s == current else '', n) for n, s in NAV)
+    nav = ('<a href="%s"%s>Home</a>' % (u(), ' aria-current="page"' if slug == '' else '')) + ''.join('<a href="%s"%s>%s</a>' % (u(s), ' aria-current="page"' if s == current else '', n) for n, s in NAV)
     robots = '<meta name="robots" content="noindex">' if NOINDEX else ''
     head = f'''<!doctype html>
 <html lang="en-GB">

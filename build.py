@@ -15,7 +15,7 @@ OPENING = 'Opening in London in 2027'
 
 import json
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
-JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['slug'] + '.webp')) for p in POSTS)
+JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
 NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
 
 
@@ -242,7 +242,7 @@ BY = {p['slug']: p for p in POSTS}
 
 
 def jimg(slug, n=1):
-    return 'assets/journal/%s%s.webp' % (slug, '' if n == 1 else '-2')
+    return 'assets/journal/' + BY[slug]['photos'][n - 1]['file']
 
 
 if JOURNAL:

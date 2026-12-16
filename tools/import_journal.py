@@ -11,16 +11,18 @@ for p in parts:
     slug = seo['Slug'].split('/')[-1]
     # photo slots: alt, caption, filename
     photos = []
-    for m in re.finditer(r'<p><img[^>]*alt="([^"]*)"[^>]*/></p>\s*<p><em>(.*?)</em></p>\s*<table>.*?<th>([^<]*\.webp)</th>.*?</table>\s*<p><strong>[^<]*source[^<]*</strong>.*?</p>', p, re.S):
+    for m in re.finditer(r'<p><img[^>]*alt="([^"]*)"[^>]*/></p>\s*<p><em>(.*?)</em></p>\s*<table>.*?<th>([^<]*\.webp)</th>.*?</table>(?:\s*<p><strong>[^<]*source[^<]*</strong>.*?</p>)?', p, re.S):
         photos.append({'alt': html.unescape(m.group(1)), 'caption': txt(m.group(2)), 'file': m.group(3).strip()})
     body = p[p.find('</table>') + 8:]
     n = [0]
     def slot(m):
         n[0] += 1
         return '' if n[0] == 1 else '<!--photo-->'      # first photo is the hero
-    body = re.sub(r'<p><img[^>]*/></p>\s*<p><em>.*?</em></p>\s*<table>.*?</table>\s*<p><strong>[^<]*source[^<]*</strong>.*?</p>', slot, body, flags=re.S)
+    body = re.sub(r'<p><img[^>]*/></p>\s*<p><em>.*?</em></p>\s*<table>.*?</table>(?:\s*<p><strong>[^<]*source[^<]*</strong>.*?</p>)?', slot, body, flags=re.S)
     links = re.findall(r'<li><p>“(.*?)” → (/[^<\s]*)</p></li>', body)
-    body = body[:body.find('<h2 id="internal-links-to-add">')]
+    cut = re.search(r'<h2 id="internal-links-to-add[^"]*">', body)
+    assert cut, title
+    body = body[:cut.start()]
     body = body.replace('<p><em>Publish visibly on the page and mark up with FAQPage schema, word for word.</em></p>', '')
     body = re.sub(r'<colgroup>.*?</colgroup>', '', body, flags=re.S)
     body = re.sub(r' class="(header|odd|even)"', '', body)
@@ -34,8 +36,8 @@ for x in posts:
     if x['slug'] == 'the-hedgehog-story-what-jijo-means':
         a = x['body'].find('<h2 id="where-we-come-from">'); b = x['body'].find('<h2', a + 10)
         assert a > 0 and b > a
-        x['body'] = x['body'][:a] + x['body'][b:]
-        x['body'] = x['body'].replace('<!--photo-->', '', 1) if x['body'].count('<!--photo-->') == 0 else x['body']
+        cut = x['body'][a:b]
+        x['body'] = x['body'][:a] + ('<!--photo-->' if '<!--photo-->' in cut else '') + x['body'][b:]
         x['desc'] = 'Jijo means hedgehog in Kurdish. Founder Mehmet Aslan on slow brewing, Turkish pastries and building a small, warm café in London.'
 json.dump(posts, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for x in posts: print(x['slug'], len(x['photos']), len(x['faq']), len(x['links']), len(x['body']))

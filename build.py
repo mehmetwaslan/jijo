@@ -134,7 +134,7 @@ home = f'''
   <p class="sv-links c pjb"><a class="sv-all" href="{u('menu')}">Full menu <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 
-<div class="hm-green hog-on"><img class="hogw" src="{u('assets/hedgehog.svg')}" alt="" width="92" height="48" loading="lazy"><p>CURIOUS WHAT WE WILL BE POURING?</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
+<div class="hogtrack"><div class="hm-green hog-on"><img class="hogw" src="{u('assets/hedgehog.svg')}" alt="" width="92" height="48" loading="lazy"><p>CURIOUS WHAT WE WILL BE POURING?</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div></div>
 
 <section class="hm-split">
   <div class="img"><img src="{media('jijo-logo-takeaway-cup.webp')}" alt="Hands holding a Jijo Coffee takeaway cup with the hedgehog logo" width="1536" height="1024" loading="lazy"></div>

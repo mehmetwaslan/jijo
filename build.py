@@ -112,12 +112,12 @@ home_hero = f'''<div class="hm-hero">
 
 cards = [
     ('Espresso bar', 'Hot and iced', 'The classics, made properly', ['Flat white', 'Latte', 'Cortado', 'Mocha'], 'espresso-bar.svg', 'Line drawing of the Jijo espresso bar: an espresso machine pulling a shot and milk poured into a flat white', 'menu#espresso'),
-    ('Brew bar', 'Slow coffee', 'One cup at a time', ['V60', 'Chemex', 'AeroPress', 'Cold brew'], 'brewing-bar.webp', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
-    ('Signature drinks', 'Seasonal', 'Changes with the weather', ['Matcha latte', 'Iced latte', 'Lemonade'], 'signature-bar.webp', 'Jijo signature drinks: matcha latte, iced coffee and lemonade', 'menu#signature'),
-    ('Tea bar', 'Loose leaf', 'Black, green and herbal', ['Oolong', 'Herbal infusions', 'Iced tea'], 'tea-bar.webp', 'Loose-leaf tea served in a glass pot at the Jijo tea bar', 'menu#tea'),
+    ('Brew bar', 'Slow coffee', 'One cup at a time', ['V60', 'Chemex', 'AeroPress', 'Cold brew'], 'brew-bar.svg', 'Line drawing of the Jijo brew bar: a gooseneck kettle pouring into a V60, with a Chemex and two glasses of filter coffee', 'menu#brew'),
+    ('Signature drinks', 'Seasonal', 'Changes with the weather', ['Matcha latte', 'Iced latte', 'Lemonade'], 'signature-drinks.svg', 'Line drawing of Jijo signature drinks: lemonade, a latte and matcha being poured into a cup', 'menu#signature'),
+    ('Tea bar', 'Loose leaf', 'Black, green and herbal', ['Oolong', 'Herbal infusions', 'Iced tea'], 'tea-bar.svg', 'Line drawing of the Jijo tea bar: a glass teapot, two cups of tea and lemon slices', 'menu#tea'),
 ]
 card_html = ''.join(
-    f'<a class="hm-proj" href="{u(h)}"><span class="hm-ph"><img src="{media(img)}" alt="{alt}" loading="lazy" width="800" height="600"><em>{tag}</em></span>'
+    f'<a class="hm-proj" href="{u(h)}"><span class="hm-ph"><img src="{media(img)}" alt="{alt}" loading="lazy" width="1200" height="900"><em>{tag}</em></span>'
     f'<div><h3>{t}</h3><p class="loc">{loc}</p><p class="ch">' + ''.join(f'<i>{c}</i>' for c in chips) + '</p></div></a>'
     for t, tag, loc, chips, img, alt, h in cards)
 

@@ -11,7 +11,9 @@ footer{min-height:0}
 .f-box{background:rgba(60,28,10,.38);grid-template-columns:minmax(0,1fr) auto auto;column-gap:72px}
 .f-col a{color:#e9cdb8}
 .f-cta{color:var(--earth-d)}
-.hm-split .img img{height:auto;aspect-ratio:1;border-radius:0}
+
+.hm-split.rev .img{order:2}
+.hm-feat.v2+.hm-feat.v2{padding-top:0}
 .hm-green{padding-left:34px}
 .hm-split li small{display:block;font:400 16px/26px Figtree,sans-serif;letter-spacing:-.16px;color:#555}
 .hero{background:var(--earth)}.hero.plain:after{display:none}

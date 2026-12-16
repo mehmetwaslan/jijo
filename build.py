@@ -16,7 +16,7 @@ OPENING = 'Opening in London in 2027'
 import json
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
 JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
-NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
+NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences')] + ([('Journal', 'journal')] if JOURNAL else [])
 
 
 def u(path=''):
@@ -50,7 +50,7 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="{u()}" aria-label="{SITE} home"><img src="{u('assets/logo-lines.svg')}" alt="{SITE} logo: a hand-drawn hedgehog above the word jijo" width="112" height="112"></a>
+  <a class="brand" href="{u()}" aria-label="{SITE} home"><img src="{u('assets/logo-cream.svg')}" alt="{SITE} logo: a hand-drawn hedgehog above the word jijo" width="112" height="112"></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="pill" id="nav">{nav}</nav>
 </header>
@@ -61,7 +61,7 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
   <div class="f-top"><h3 class="f-h">{OPENING}</h3><a class="f-cta" href="{u('story')}">Our story</a></div>
   <p class="f-p">We are choosing our first home now. The address and the opening date will be announced here first.</p>
   <div class="f-box">
-    <div class="f-tagwrap"><a href="{u()}"><img src="{u('assets/logo-lines.svg')}" alt="{SITE} logo" width="96" height="96" loading="lazy"></a>
+    <div class="f-tagwrap"><a href="{u()}"><img src="{u('assets/logo-cream.svg')}" alt="{SITE} logo" width="96" height="96" loading="lazy"></a>
       <p class="f-tag">Specialty coffee, fresh pastries and a place to sit.</p></div>
     <div class="f-col"><h4>Jijo</h4><a href="{u()}">Home</a>{cols}</div>
     <div class="f-col"><h4>Menu</h4><a href="{u('menu#espresso')}">Espresso bar</a><a href="{u('menu#brew')}">Brew bar</a><a href="{u('menu#signature')}">Signature drinks</a><a href="{u('menu#tea')}">Tea bar</a><a href="{u('menu#food')}">Something to eat</a></div>
@@ -82,9 +82,12 @@ def exists(rel):
     return os.path.exists(os.path.join(OUT, rel))
 
 
-def small_hero(eyebrow, title, sub, img=None, alt=''):
-    pic = f'<img src="{u(img)}" alt="{html.escape(alt)}" width="1920" height="1200" fetchpriority="high">' if img and exists(img) else ''
-    return f'''<div class="hero tall{'' if pic else ' plain'}">{pic}
+def small_hero(eyebrow, title, sub, img=None, alt='', pos='50% 50%'):
+    if img and exists(img):
+        return f'''<div class="hero cover tall full" style="--pos:{pos}"><img src="{u(img)}" alt="{html.escape(alt)}" width="1536" height="1024" fetchpriority="high">
+  <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>
+</div>'''
+    return f'''<div class="hero tall plain">
   <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>
 </div>'''
 
@@ -125,7 +128,7 @@ home = f'''
 <div class="hm-green"><p>CURIOUS WHAT WE WILL BE POURING?</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
 
 <section class="hm-split">
-  <div class="img"><img src="{u('assets/logo.svg')}" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="593" height="593"></div>
+  <div class="img"><img src="{media('jijo-hedgehog-cup.webp')}" alt="Hands holding a Jijo Coffee takeaway cup with the hedgehog logo" width="1536" height="1024" loading="lazy"></div>
   <div class="txt"><p class="kick">Our name</p><h2>Jijo Means Hedgehog</h2>
   <p>It is the Kurdish word for the small animal in our logo: quiet, curious and always out looking for something good. That is roughly how we feel about coffee.</p>
   <ul>
@@ -204,7 +207,7 @@ menu = f'''
 <p class="mnote">Oat, soy and other plant-based milks are available for every drink. Please tell us about any allergies before you order. Prices are our opening guide and include VAT.</p>
 '''
 page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand-brewed filter coffee, matcha and iced drinks, loose-leaf tea, fresh pastries and sandwiches.', menu,
-     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu.webp', 'Croissants and pastries on the counter at Jijo Coffee'), 'menu')
+     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu.webp', 'Turkish coffee poured from a copper cezve beside pistachio baklava, from the Jijo Coffee menu'), 'menu')
 
 # ---------------------------------------------------------------- story
 story = f'''
@@ -228,37 +231,50 @@ story = f'''
 </section>
 '''
 page('story', 'Our story | Jijo Coffee, London', 'Jijo Coffee is a community coffee shop opening in London: ethically sourced coffee, local art on the walls, and a name that means hedgehog in Kurdish.', story,
-     small_hero('Our story', 'We are what we do', 'Coffee, a good room, and the people who come through the door.', 'assets/media/hero-story.webp', 'Warm-lit coffee shop interior with stone floor and seating'), 'story')
+     small_hero('Our story', 'We are what we do', 'Coffee, a good room, and the people who come through the door.', 'assets/media/hero-story.webp', 'Jijo Coffee interior: stone counter, wooden chairs and a wall of framed art by local artists'), 'story')
 
 # ---------------------------------------------------------------- experiences
 exp = f'''
-<section class="sec">
-  <p class="label">From opening</p>
-  <div class="three">
-    <div class="reveal"><h3>Tastings</h3><p>Small evening sessions where we brew the same coffee three ways and talk about why it tastes different each time.</p></div>
-    <div class="reveal"><h3>Workshops</h3><p>Hands-on classes in home brewing, from choosing beans to pouring a V60 you are proud of.</p></div>
-    <div class="reveal"><h3>Art on the walls</h3><p>A new local artist every few weeks, with an opening evening for each show.</p></div>
-  </div>
-  <p class="note">The first dates will be announced once we open in 2027.</p>
+<section class="hm-feat v2">
+  <div class="hm-h2"><h2>More Than a Cup</h2>
+  <p>A coffee shop is a room first. Ours is built for evenings as well as mornings: small classes at the brew bar, tastings around one table, and a wall that changes every few weeks.</p></div>
 </section>
-'''
-page('experiences', 'Experiences | Jijo Coffee, London', 'Coffee tastings, home-brewing workshops and rotating exhibitions by local artists at Jijo Coffee in London.', exp,
-     small_hero('Experiences', 'More than a cup', 'Tastings, workshops and art, all in one room.', 'assets/media/hero-experiences.webp', 'Coffee tasting table with cupping bowls and spoons'), 'experiences')
 
-# ---------------------------------------------------------------- shop
-shop = f'''
-<section class="sec">
-  <p class="label">Coming with the shop</p>
-  <div class="three">
-    <div class="reveal"><h3>Beans</h3><p>The coffees we serve, bagged to take home, whole or ground for your brewer.</p></div>
-    <div class="reveal"><h3>Mugs and brewing gear</h3><p>Hedgehog mugs, V60 kits and the small things that make a morning easier.</p></div>
-    <div class="reveal"><h3>Prints and totes</h3><p>Pieces made with the artists who show on our walls.</p></div>
-  </div>
-  <p class="note">The shelf opens with the shop in 2027. Online orders will follow.</p>
+<section class="hm-split">
+  <div class="img"><img src="{media('workshop-aeropress.webp')}" alt="Pressing an AeroPress into a cup at a Jijo Coffee home-brewing workshop" width="1536" height="1024" loading="lazy"></div>
+  <div class="txt"><p class="kick">Workshops</p><h2>Learn to Brew at Home</h2>
+  <p>Hands-on classes for six people at the brew bar. You make every cup yourself and leave with a recipe that works in your own kitchen.</p>
+  <ul>
+    <li>V60 from scratch<small>Grind, ratio and pour, until the cup tastes the way you want it.</small></li>
+    <li>AeroPress and French press<small>Two forgiving brewers and how to get the best from each.</small></li>
+    <li>Milk and latte art<small>Steaming, texture and a first heart in the cup.</small></li>
+  </ul></div>
+</section>
+
+<section class="hm-split rev">
+  <div class="img"><img src="{media('tasting-roast-levels.webp')}" alt="Light, medium and dark roast coffee beans side by side at a Jijo Coffee tasting" width="1536" height="1024" loading="lazy"></div>
+  <div class="txt"><p class="kick">Tastings</p><h2>One Coffee, Three Ways</h2>
+  <p>Small evening sessions around one table. We brew the same coffee by different methods, then different coffees by the same method, and talk about why they taste the way they do.</p>
+  <ul>
+    <li>Origins side by side<small>Ethiopia next to Colombia next to Brazil, in plain language.</small></li>
+    <li>Roast levels<small>What light, medium and dark really change in the cup.</small></li>
+    <li>Coffee and pastry<small>Which coffee goes with simit, b&ouml;rek or baklava, and why.</small></li>
+  </ul></div>
+</section>
+
+<div class="hm-green"><p>FIRST DATES ANNOUNCED WHEN WE OPEN IN 2027</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
+
+<section class="hm-feat v2">
+  <div class="hm-h2"><h2>Art on the Walls</h2>
+  <p>The walls belong to local artists. A new show goes up every few weeks, each with an opening evening, and the work is for sale directly from the artist.</p></div>
+</section>
+<section class="hm-feat v2" id="shelf">
+  <div class="hm-h2"><h2>The Shelf</h2>
+  <p>The coffees we serve, bagged to take home, whole or ground for your brewer. Beside them: hedgehog mugs, V60 kits, and prints and totes made with the artists who show on our walls.</p></div>
 </section>
 '''
-page('shop', 'Shop | Jijo Coffee, London', 'Coffee beans, hedgehog mugs, brewing gear and artist prints from Jijo Coffee, available when the London shop opens.', shop,
-     small_hero('Shop', 'Something to take home', 'Beans, mugs and things made with local artists.', 'assets/media/hero-shop.webp', 'Coffee bags and mugs on a shelf'), 'shop')
+page('experiences', 'Experiences | Jijo Coffee, London', 'Home-brewing workshops, coffee tastings and rotating exhibitions by local artists at Jijo Coffee in London, plus beans and mugs to take home.', exp,
+     small_hero('Experiences', 'More than a cup', 'Tastings, workshops and art, all in one room.', 'assets/media/hero-experiences.webp', 'Coffee blooming in a V60 filter during a Jijo Coffee brewing workshop'), 'experiences')
 
 # ---------------------------------------------------------------- journal
 SHORT = {
@@ -289,13 +305,13 @@ if JOURNAL:
 <section class="related pgrid tiles sq"><div class="rel-head"><h2>The Jijo Journal</h2><div class="rel-text"><p>Plain-spoken guides to the drinks on our menu, brewing at home, and the pastries that go with them.</p></div></div>
 <div class="cards">{cards}</div></section>'''
     page('journal', 'Journal | Coffee guides from Jijo Coffee, London', 'Coffee guides from Jijo Coffee in London: flat white vs latte, V60 and matcha at home, cold brew, choosing beans and Turkish pastries.', jbody,
-         small_hero('Journal', 'Journal', 'Notes on coffee, brewing and pastry.', 'assets/media/hero-journal.webp', 'Open notebook beside coffee and a pastry on a marble table'), 'journal')
+         small_hero('Journal', 'Journal', 'Notes on coffee, brewing and pastry.', 'assets/media/hero-journal.webp', 'Barista pouring latte art, from the Jijo Coffee journal'), 'journal')
 
     for p in POSTS:
         slug = p['slug']; body = p['body']
         # links written for sub-pages
         second = ''
-        if len(p['photos']) > 1 and exists(jimg(slug, 2)):
+        if len(p['photos']) > 1 and exists(jimg(slug, 2)):  # second photos now used as page heroes are simply absent
             ph = p['photos'][1]
             second = f'<figure><img src="{u(jimg(slug, 2))}" alt="{html.escape(ph['alt'])}" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>{html.escape(ph['caption'])}</figcaption></figure>'
         body = body.replace('<!--photo-->', second)

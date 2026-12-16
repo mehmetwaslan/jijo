@@ -14,7 +14,7 @@ SITE = 'Jijo Coffee'
 OPENING = 'Opening in London in 2027'
 
 import json, hashlib
-VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js'))).hexdigest()[:8]
+VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js', 'assets/media/espresso-bar.svg', 'assets/media/brew-bar.svg', 'assets/media/signature-drinks.svg', 'assets/media/tea-bar.svg', 'assets/hedgehog.svg'))).hexdigest()[:8]
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
 JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
 NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
@@ -119,7 +119,7 @@ cards = [
     ('Tea bar', 'Loose leaf', 'Black, green and herbal', ['Oolong', 'Herbal infusions', 'Iced tea'], 'tea-bar.svg', 'Line drawing of the Jijo tea bar: a glass teapot, two cups of tea and lemon slices', 'menu#tea'),
 ]
 card_html = ''.join(
-    f'<a class="hm-proj" href="{u(h)}"><span class="hm-ph"><img src="{media(img)}" alt="{alt}" loading="lazy" width="1200" height="900"><em>{tag}</em></span>'
+    f'<a class="hm-proj" href="{u(h)}"><span class="hm-ph"><img src="{media(img)}?v={VER}" alt="{alt}" loading="lazy" width="1200" height="900"><em>{tag}</em></span>'
     f'<div><h3>{t}</h3><p class="loc">{loc}</p><p class="ch">' + ''.join(f'<i>{c}</i>' for c in chips) + '</p></div></a>'
     for t, tag, loc, chips, img, alt, h in cards)
 

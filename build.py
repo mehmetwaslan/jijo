@@ -24,12 +24,22 @@ def u(path=''):
     return (BASE + '/' + path) if path else (BASE + '/')
 
 
+def hog_inline():
+    # the logo hedgehog inline, so its four legs can move while it walks
+    s = open(os.path.join(OUT, 'assets/logo-hog-cream.svg'), encoding='utf-8').read()
+    s = s.replace(' width="1200" height="1200"', ' width="112" height="112" focusable="false"')
+    for x, cls in (('M132.0 207.0', 'lg la'), ('M150.0 207.0', 'lg lb'), ('M236.0 207.0', 'lg lb'), ('M254.0 207.0', 'lg la')):
+        assert f'<path d="{x}' in s
+        s = s.replace(f'<path d="{x}', f'<path class="{cls}" d="{x}')
+    return s.replace('\n', '')
+
+
 def brand_img(slug):
     alt = f'{SITE} logo: a hand-drawn hedgehog above the word jijo'
     if slug != '':
         return f'<img src="{u('assets/logo-cream.svg')}" alt="{alt}" width="112" height="112">'
     return (f'<img src="{u('assets/logo-word-cream.svg')}?v={VER}" alt="{alt}" width="112" height="112">'
-            f'<span class="hogstep" aria-hidden="true"><img src="{u('assets/logo-hog-cream.svg')}?v={VER}" alt="" width="112" height="112"></span>')
+            f'<span class="hogstep" aria-hidden="true">{hog_inline()}</span>')
 
 
 def page(slug, title, desc, body, hero=None, current=None, extra_head=''):

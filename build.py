@@ -42,7 +42,7 @@ def page(slug, title, desc, body, hero=None, current=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Cormorant+Garamond:wght@500&family=Figtree:wght@400;500;700;900&family=Inter:wght@400;600;900&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{u('site.css')}">
+<link rel="stylesheet" href="{u('site.css')}?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -64,7 +64,7 @@ def page(slug, title, desc, body, hero=None, current=None):
   </div>
   <div class="f-bot"><p>&copy; 2026 {SITE}</p><p class="s">Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a></p></div>
 </div></footer>
-<script src="{u('site.js')}" defer></script>
+<script src="{u('site.js')}?v=3" defer></script>
 </body>
 </html>
 '''

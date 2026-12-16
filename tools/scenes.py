@@ -33,6 +33,7 @@ def lemon(x, y, r):
             + ''.join(P(f'M{x} {y} L{x+r*.68*dx:.1f} {y+r*.68*dy:.1f}', None, 1.2) for dx, dy in ((1, 0), (.5, .87), (-.5, .87), (-1, 0), (-.5, -.87), (.5, -.87))))
 
 HOG = re.sub(r'^<svg[^>]*>|</svg>$', '', open(os.path.join(OUT, '..', 'hedgehog.svg')).read().strip())
+HOG = HOG.replace('stroke-width="6"', 'stroke-width="13"').replace('stroke-width="5"', 'stroke-width="11"')
 def hog(x, y, w, flip=False):
     """the logo hedgehog standing with its feet at (x..x+w, y)"""
     k = w / 296.0
@@ -105,7 +106,7 @@ S['tea-bar'] = scene(
     + icon('loose-leaf-tea', 96, 60, 1.9)
     + put(tea_cup, 0, 150, 1.22) + put(tea_cup, 262, 150, 1.22)
     + P(M.ell(214, 262, 50, 12), PAPER, 2.8) + lemon(196, 256, 15) + lemon(220, 260, 15) + lemon(240, 253, 13)
-    + hog(150, 296, 50, flip=True)
+    + hog(336, 297, 54, flip=True)
 )
 import xml.dom.minidom
 for k, v in S.items():

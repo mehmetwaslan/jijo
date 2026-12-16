@@ -14,7 +14,7 @@ SITE = 'Jijo Coffee'
 OPENING = 'Opening in London in 2027'
 
 import json, hashlib
-VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js', 'assets/media/espresso-bar.svg', 'assets/media/brew-bar.svg', 'assets/media/signature-drinks.svg', 'assets/media/tea-bar.svg', 'assets/hedgehog.svg', 'assets/hedgehog-cream.svg'))).hexdigest()[:8]
+VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js', 'assets/media/espresso-bar.svg', 'assets/media/brew-bar.svg', 'assets/media/signature-drinks.svg', 'assets/media/tea-bar.svg', 'assets/hedgehog.svg', 'assets/hedgehog-cream.svg', 'assets/logo-hog-cream.svg', 'assets/logo-word-cream.svg'))).hexdigest()[:8]
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
 JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
 NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
@@ -22,6 +22,14 @@ NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'),
 
 def u(path=''):
     return (BASE + '/' + path) if path else (BASE + '/')
+
+
+def brand_img(slug):
+    alt = f'{SITE} logo: a hand-drawn hedgehog above the word jijo'
+    if slug != '':
+        return f'<img src="{u('assets/logo-cream.svg')}" alt="{alt}" width="112" height="112">'
+    return (f'<img src="{u('assets/logo-word-cream.svg')}?v={VER}" alt="{alt}" width="112" height="112">'
+            f'<span class="hogstep" aria-hidden="true"><img src="{u('assets/logo-hog-cream.svg')}?v={VER}" alt="" width="112" height="112"></span>')
 
 
 def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
@@ -51,7 +59,7 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="{u()}" aria-label="{SITE} home"><img src="{u('assets/logo-cream.svg')}" alt="{SITE} logo: a hand-drawn hedgehog above the word jijo" width="112" height="112"></a>
+  <a class="brand{' walk' if slug == '' else ''}" href="{u()}" aria-label="{SITE} home">{brand_img(slug)}</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="pill" id="nav">{nav}</nav>
 </header>
@@ -109,7 +117,6 @@ home_hero = f'''<div class="hm-hero">
   <video autoplay muted loop playsinline preload="metadata" poster="{media('hero.jpg')}" aria-hidden="true"><source src="{media('hero.mp4')}" type="video/mp4"></video>
   <div class="hm-copy mid"><p class="k">SPECIALTY COFFEE &middot; LONDON</p><p class="big">Brewing for the community</p>
   <p class="s">Careful coffee, fresh pastries and a calm room to sit in. {OPENING}</p></div>{SCRL}
-  <span class="hogrun" aria-hidden="true"><img src="{u('assets/hedgehog-cream.svg')}" alt="" width="120" height="63"></span>
 </div>'''
 
 cards = [

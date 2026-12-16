@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Inter:wght@600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Cormorant+Garamond:wght@500&family=Figtree:wght@400;500;700;900&family=Inter:wght@400;600;900&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -25,71 +25,45 @@
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="pill" id="nav"><a href="/menu">Menu</a><a href="/story">Our story</a><a href="/experiences">Experiences</a><a href="/shop">Shop</a></nav>
 </header>
-<section class="hero hero-full">
-  <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="/assets/media/hero.jpg" aria-hidden="true">
-    <source src="/assets/media/hero.mp4" type="video/mp4">
-  </video>
-  <div class="hero-copy">
-    <p class="eyebrow">Specialty coffee &middot; London</p>
-    <h1>Brewing for the community</h1>
-    <p>Opening in London in 2027</p>
-  </div>
-  <a class="scroll" href="#welcome" aria-label="Scroll to content"><span></span></a>
-</section><main>
-<section class="sec" id="welcome">
-  <p class="label">Welcome</p>
-  <div class="two">
-    <h2>A coffee shop with room to sit, good things to eat and art on the walls.</h2>
-    <div>
-      <p>Jijo is a specialty coffee shop opening in London in 2027. We serve the coffees people know and love, made carefully, alongside slower brews for anyone who wants to try something new.</p>
-      <p>The pastries are fresh every morning, the sandwiches are made the same day, and the walls belong to local artists. Come for a flat white, stay for the afternoon.</p>
-      <p><a class="link" href="/story">Read our story</a></p>
-    </div>
-  </div>
+<div class="hm-hero">
+  <video autoplay muted loop playsinline preload="metadata" poster="/assets/media/hero.jpg" aria-hidden="true"><source src="/assets/media/hero.mp4" type="video/mp4"></video>
+  <div class="hm-copy"><p class="k">Specialty coffee. London.</p><p class="big">Brewing for<br>the community</p>
+  <p class="s">Careful coffee, fresh pastries and a calm room to sit in. Opening in London in 2027</p></div>
+</div><main>
+<div class="hm-band"><h1>Specialty coffee shop opening in London</h1>
+<p>Coffee people know and love, made carefully, with room to sit and art on the walls.</p></div>
+
+<section class="hm-feat" id="welcome">
+  <div class="hm-h2"><h2>All Fresh, All For You</h2>
+  <p>Espresso done properly, filter brewed by hand, matcha and iced drinks all year, and loose-leaf tea. The pastries are fresh every morning and the sandwiches are made the same day.</p></div>
+  <div class="hm-projs"><a class="hm-proj" href="/menu#espresso"><span class="hm-ph"><img src="/assets/media/espresso.webp" alt="Milk being poured into a flat white at the Jijo espresso bar" loading="lazy" width="800" height="600"><em>Hot and iced</em></span><div><h3>Espresso bar</h3><p class="loc">The classics, made properly</p><p class="ch"><i>Flat white</i><i>Latte</i><i>Cortado</i><i>Mocha</i></p></div></a><a class="hm-proj" href="/menu#brew"><span class="hm-ph"><img src="/assets/media/brewing.webp" alt="Filter coffee being brewed by hand at the Jijo brew bar" loading="lazy" width="800" height="600"><em>Slow coffee</em></span><div><h3>Brew bar</h3><p class="loc">One cup at a time</p><p class="ch"><i>V60</i><i>Chemex</i><i>AeroPress</i><i>Cold brew</i></p></div></a><a class="hm-proj" href="/menu#signature"><span class="hm-ph"><img src="/assets/media/signature.webp" alt="Jijo signature drinks: matcha latte, iced coffee and lemonade" loading="lazy" width="800" height="600"><em>Seasonal</em></span><div><h3>Signature drinks</h3><p class="loc">Changes with the weather</p><p class="ch"><i>Matcha latte</i><i>Iced latte</i><i>Lemonade</i></p></div></a><a class="hm-proj" href="/menu#tea"><span class="hm-ph"><img src="/assets/media/tea.webp" alt="Loose-leaf tea served in a glass pot at the Jijo tea bar" loading="lazy" width="800" height="600"><em>Loose leaf</em></span><div><h3>Tea bar</h3><p class="loc">Black, green and herbal</p><p class="ch"><i>Oolong</i><i>Herbal infusions</i><i>Iced tea</i></p></div></a></div>
+  <p class="sv-links"><a class="sv-all" href="/menu">Full menu <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 
-<section class="sec">
-  <p class="label">All fresh, all for you</p>
-  <div class="tiles"><a class="tile reveal" href="/menu#espresso"><span class="tile-img"><img src="/assets/media/espresso.webp" alt="Milk being poured into a flat white at the Jijo espresso bar" loading="lazy" width="600" height="750"></span><span class="tile-cap"><b>Espresso bar</b><i>Hot and iced</i></span></a><a class="tile reveal" href="/menu#brew"><span class="tile-img"><img src="/assets/media/brewing.webp" alt="Filter coffee being brewed by hand at the Jijo brew bar" loading="lazy" width="600" height="750"></span><span class="tile-cap"><b>Brew bar</b><i>V60, Chemex, batch</i></span></a><a class="tile reveal" href="/menu#signature"><span class="tile-img"><img src="/assets/media/signature.webp" alt="Jijo signature drinks: matcha latte, iced coffee and lemonade" loading="lazy" width="600" height="750"></span><span class="tile-cap"><b>Signature drinks</b><i>Matcha, iced, seasonal</i></span></a><a class="tile reveal" href="/menu#tea"><span class="tile-img"><img src="/assets/media/tea.webp" alt="Loose-leaf tea served in a glass pot at the Jijo tea bar" loading="lazy" width="600" height="750"></span><span class="tile-cap"><b>Tea bar</b><i>Loose leaf and herbal</i></span></a></div>
-</section>
+<div class="hm-green"><p>Opening in London in 2027</p><a class="hbtn" href="/menu">SEE THE MENU</a></div>
 
-<section class="band reveal">
-  <div class="band-in">
-    <img src="/assets/mark.svg" alt="" width="92" height="92">
-    <h2>Jijo means hedgehog</h2>
-    <p>It is the Kurdish word for the small animal in our logo: quiet, curious and always out looking for something good. That is roughly how we feel about coffee.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <p class="label">What to expect</p>
-  <div class="three">
-    <div class="reveal"><h3>Careful coffee</h3><p>Espresso done properly, filter brewed by hand, matcha and iced drinks all year. Beans from roasters who can tell us where they came from.</p></div>
-    <div class="reveal"><h3>Somewhere to stay</h3><p>Seats you can settle into, natural stone and warm light. Laptops are welcome, and so are dogs.</p></div>
-    <div class="reveal"><h3>Part of the street</h3><p>Rotating work from local artists, tastings and small workshops, and a loyalty card that lives in our app.</p></div>
-  </div>
-</section>
-
-<section class="sec sec-tight" id="meet">
-  <p class="label">Let&rsquo;s meet</p>
-  <div class="two">
-    <h2>Opening in London in 2027.</h2>
-    <div>
-      <p>We are choosing our first home now. The address and opening date will be announced here first.</p>
-      <p>Until then, have a look at <a class="link" href="/menu">what we will be serving</a>.</p>
-    </div>
-  </div>
+<section class="hm-split">
+  <div class="img"><img src="/assets/logo.svg" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="593" height="593" loading="lazy"></div>
+  <div class="txt"><p class="kick">Our name</p><h2>Jijo Means Hedgehog</h2>
+  <p>It is the Kurdish word for the small animal in our logo: quiet, curious and always out looking for something good. That is roughly how we feel about coffee.</p>
+  <ul>
+    <li>Careful coffee<small>Beans from roasters who can tell us where they came from.</small></li>
+    <li>Somewhere to stay<small>Seats you can settle into, natural stone and warm light. Laptops and dogs welcome.</small></li>
+    <li>Part of the street<small>Work by local artists on the walls, tastings and small workshops.</small></li>
+  </ul></div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="foot-in">
-    <img src="/assets/mark.svg" alt="" width="54" height="54">
-    <p class="foot-line">Opening in London in 2027</p>
-    <nav class="foot-nav"><a href="/menu">Menu</a><a href="/story">Our story</a><a href="/experiences">Experiences</a><a href="/shop">Shop</a></nav>
-    <p class="foot-small">Specialty coffee, pastries and a place to sit.<br>Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a>.</p>
-    <p class="foot-small">&copy; 2026 Jijo Coffee</p>
+<footer class="site-footer"><div class="in">
+  <div class="f-top"><h3 class="f-h">Opening in London in 2027</h3><a class="f-cta" href="/menu">See the menu</a></div>
+  <p class="f-p">We are choosing our first home now. The address and the opening date will be announced here first.</p>
+  <div class="f-box">
+    <div class="f-tagwrap"><a href="/"><img src="/assets/logo-lines.svg" alt="Jijo Coffee logo" width="96" height="96" loading="lazy"></a>
+      <p class="f-tag">Specialty coffee, fresh pastries and a place to sit.</p></div>
+    <div class="f-col"><h4>Jijo</h4><a href="/">Home</a><a href="/menu">Menu</a><a href="/story">Our story</a><a href="/experiences">Experiences</a><a href="/shop">Shop</a></div>
+    <div class="f-col"><h4>Menu</h4><a href="/menu#espresso">Espresso bar</a><a href="/menu#brew">Brew bar</a><a href="/menu#signature">Signature drinks</a><a href="/menu#tea">Tea bar</a><a href="/menu#food">Something to eat</a></div>
   </div>
-</footer>
+  <div class="f-bot"><p>&copy; 2026 Jijo Coffee</p><p class="s">Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a></p></div>
+</div></footer>
 <script src="/site.js" defer></script>
 </body>
 </html>

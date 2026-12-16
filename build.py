@@ -41,7 +41,7 @@ def page(slug, title, desc, body, hero=None, current=None):
 <link rel="apple-touch-icon" href="{u('assets/icon-180.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Inter:wght@600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Cormorant+Garamond:wght@500&family=Figtree:wght@400;500;700;900&family=Inter:wght@400;600;900&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{u('site.css')}">
 </head>
 <body>
@@ -51,16 +51,19 @@ def page(slug, title, desc, body, hero=None, current=None):
   <nav class="pill" id="nav">{nav}</nav>
 </header>
 '''
+    cols = ''.join('<a href="%s">%s</a>' % (u(sl), n) for n, sl in NAV)
     foot = f'''
-<footer class="site-footer">
-  <div class="foot-in">
-    <img src="{u('assets/mark.svg')}" alt="" width="54" height="54">
-    <p class="foot-line">{OPENING}</p>
-    <nav class="foot-nav">{nav}</nav>
-    <p class="foot-small">Specialty coffee, pastries and a place to sit.<br>Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a>.</p>
-    <p class="foot-small">&copy; 2026 {SITE}</p>
+<footer class="site-footer"><div class="in">
+  <div class="f-top"><h3 class="f-h">{OPENING}</h3><a class="f-cta" href="{u('menu')}">See the menu</a></div>
+  <p class="f-p">We are choosing our first home now. The address and the opening date will be announced here first.</p>
+  <div class="f-box">
+    <div class="f-tagwrap"><a href="{u()}"><img src="{u('assets/logo-lines.svg')}" alt="{SITE} logo" width="96" height="96" loading="lazy"></a>
+      <p class="f-tag">Specialty coffee, fresh pastries and a place to sit.</p></div>
+    <div class="f-col"><h4>Jijo</h4><a href="{u()}">Home</a>{cols}</div>
+    <div class="f-col"><h4>Menu</h4><a href="{u('menu#espresso')}">Espresso bar</a><a href="{u('menu#brew')}">Brew bar</a><a href="{u('menu#signature')}">Signature drinks</a><a href="{u('menu#tea')}">Tea bar</a><a href="{u('menu#food')}">Something to eat</a></div>
   </div>
-</footer>
+  <div class="f-bot"><p>&copy; 2026 {SITE}</p><p class="s">Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a></p></div>
+</div></footer>
 <script src="{u('site.js')}" defer></script>
 </body>
 </html>
@@ -81,72 +84,45 @@ def media(name):
 
 
 # ---------------------------------------------------------------- home
-home_hero = f'''<section class="hero hero-full">
-  <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="{media('hero.jpg')}" aria-hidden="true">
-    <source src="{media('hero.mp4')}" type="video/mp4">
-  </video>
-  <div class="hero-copy">
-    <p class="eyebrow">Specialty coffee &middot; London</p>
-    <h1>Brewing for the community</h1>
-    <p>{OPENING}</p>
-  </div>
-  <a class="scroll" href="#welcome" aria-label="Scroll to content"><span></span></a>
-</section>'''
+home_hero = f'''<div class="hm-hero">
+  <video autoplay muted loop playsinline preload="metadata" poster="{media('hero.jpg')}" aria-hidden="true"><source src="{media('hero.mp4')}" type="video/mp4"></video>
+  <div class="hm-copy"><p class="k">Specialty coffee. London.</p><p class="big">Brewing for<br>the community</p>
+  <p class="s">Careful coffee, fresh pastries and a calm room to sit in. {OPENING}</p></div>
+</div>'''
 
-tiles = [
-    ('Espresso bar', 'Hot and iced', 'espresso.webp', 'Milk being poured into a flat white at the Jijo espresso bar', 'menu#espresso'),
-    ('Brew bar', 'V60, Chemex, batch', 'brewing.webp', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
-    ('Signature drinks', 'Matcha, iced, seasonal', 'signature.webp', 'Jijo signature drinks: matcha latte, iced coffee and lemonade', 'menu#signature'),
-    ('Tea bar', 'Loose leaf and herbal', 'tea.webp', 'Loose-leaf tea served in a glass pot at the Jijo tea bar', 'menu#tea'),
+cards = [
+    ('Espresso bar', 'Hot and iced', 'The classics, made properly', ['Flat white', 'Latte', 'Cortado', 'Mocha'], 'espresso.webp', 'Milk being poured into a flat white at the Jijo espresso bar', 'menu#espresso'),
+    ('Brew bar', 'Slow coffee', 'One cup at a time', ['V60', 'Chemex', 'AeroPress', 'Cold brew'], 'brewing.webp', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
+    ('Signature drinks', 'Seasonal', 'Changes with the weather', ['Matcha latte', 'Iced latte', 'Lemonade'], 'signature.webp', 'Jijo signature drinks: matcha latte, iced coffee and lemonade', 'menu#signature'),
+    ('Tea bar', 'Loose leaf', 'Black, green and herbal', ['Oolong', 'Herbal infusions', 'Iced tea'], 'tea.webp', 'Loose-leaf tea served in a glass pot at the Jijo tea bar', 'menu#tea'),
 ]
-tile_html = ''.join(
-    f'<a class="tile reveal" href="{u(h)}"><span class="tile-img"><img src="{media(img)}" alt="{alt}" loading="lazy" width="600" height="750"></span>'
-    f'<span class="tile-cap"><b>{t}</b><i>{s}</i></span></a>' for t, s, img, alt, h in tiles)
+card_html = ''.join(
+    f'<a class="hm-proj" href="{u(h)}"><span class="hm-ph"><img src="{media(img)}" alt="{alt}" loading="lazy" width="800" height="600"><em>{tag}</em></span>'
+    f'<div><h3>{t}</h3><p class="loc">{loc}</p><p class="ch">' + ''.join(f'<i>{c}</i>' for c in chips) + '</p></div></a>'
+    for t, tag, loc, chips, img, alt, h in cards)
 
 home = f'''
-<section class="sec" id="welcome">
-  <p class="label">Welcome</p>
-  <div class="two">
-    <h2>A coffee shop with room to sit, good things to eat and art on the walls.</h2>
-    <div>
-      <p>Jijo is a specialty coffee shop opening in London in 2027. We serve the coffees people know and love, made carefully, alongside slower brews for anyone who wants to try something new.</p>
-      <p>The pastries are fresh every morning, the sandwiches are made the same day, and the walls belong to local artists. Come for a flat white, stay for the afternoon.</p>
-      <p><a class="link" href="{u('story')}">Read our story</a></p>
-    </div>
-  </div>
+<div class="hm-band"><h1>Specialty coffee shop opening in London</h1>
+<p>Coffee people know and love, made carefully, with room to sit and art on the walls.</p></div>
+
+<section class="hm-feat" id="welcome">
+  <div class="hm-h2"><h2>All Fresh, All For You</h2>
+  <p>Espresso done properly, filter brewed by hand, matcha and iced drinks all year, and loose-leaf tea. The pastries are fresh every morning and the sandwiches are made the same day.</p></div>
+  <div class="hm-projs">{card_html}</div>
+  <p class="sv-links"><a class="sv-all" href="{u('menu')}">Full menu <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 
-<section class="sec">
-  <p class="label">All fresh, all for you</p>
-  <div class="tiles">{tile_html}</div>
-</section>
+<div class="hm-green"><p>{OPENING}</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
 
-<section class="band reveal">
-  <div class="band-in">
-    <img src="{u('assets/mark.svg')}" alt="" width="92" height="92">
-    <h2>Jijo means hedgehog</h2>
-    <p>It is the Kurdish word for the small animal in our logo: quiet, curious and always out looking for something good. That is roughly how we feel about coffee.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <p class="label">What to expect</p>
-  <div class="three">
-    <div class="reveal"><h3>Careful coffee</h3><p>Espresso done properly, filter brewed by hand, matcha and iced drinks all year. Beans from roasters who can tell us where they came from.</p></div>
-    <div class="reveal"><h3>Somewhere to stay</h3><p>Seats you can settle into, natural stone and warm light. Laptops are welcome, and so are dogs.</p></div>
-    <div class="reveal"><h3>Part of the street</h3><p>Rotating work from local artists, tastings and small workshops, and a loyalty card that lives in our app.</p></div>
-  </div>
-</section>
-
-<section class="sec sec-tight" id="meet">
-  <p class="label">Let&rsquo;s meet</p>
-  <div class="two">
-    <h2>{OPENING}.</h2>
-    <div>
-      <p>We are choosing our first home now. The address and opening date will be announced here first.</p>
-      <p>Until then, have a look at <a class="link" href="{u('menu')}">what we will be serving</a>.</p>
-    </div>
-  </div>
+<section class="hm-split">
+  <div class="img"><img src="{u('assets/logo.svg')}" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="593" height="593" loading="lazy"></div>
+  <div class="txt"><p class="kick">Our name</p><h2>Jijo Means Hedgehog</h2>
+  <p>It is the Kurdish word for the small animal in our logo: quiet, curious and always out looking for something good. That is roughly how we feel about coffee.</p>
+  <ul>
+    <li>Careful coffee<small>Beans from roasters who can tell us where they came from.</small></li>
+    <li>Somewhere to stay<small>Seats you can settle into, natural stone and warm light. Laptops and dogs welcome.</small></li>
+    <li>Part of the street<small>Work by local artists on the walls, tastings and small workshops.</small></li>
+  </ul></div>
 </section>
 '''
 page('', 'Jijo Coffee | Specialty coffee shop opening in London', 'Jijo is a specialty coffee shop opening in London in 2027: careful espresso and filter coffee, matcha, fresh pastries and a calm place to sit.', home, home_hero)
@@ -176,7 +152,7 @@ menu = f'''
     ('Loose-leaf teas', 'Black, green and oolong'), ('Herbal infusions', 'Caffeine-free'), ('Iced tea', 'Brewed in-house')])}</div>
 
   <div class="mgroup" id="food"><p class="label">Something to eat</p>{mlist([
-    ('Croissants and pastries', 'Baked fresh every morning'), ('Turkish pastries', 'A nod to where we started'),
+    ('Croissants and pastries', 'Baked fresh every morning'), ('Turkish pastries', 'Savoury and sweet'),
     ('Sandwiches', 'Made the same day'), ('Cakes and cookies', 'For the afternoon')])}</div>
 
   <p class="note">Oat, soy and other plant-based milks are available for every drink. Please tell us about any allergies before you order.</p>
@@ -187,18 +163,12 @@ page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand
 
 # ---------------------------------------------------------------- story
 story = f'''
-<section class="sec">
-  <p class="label">Where we come from</p>
-  <div class="two">
-    <h2>We ran two caf&eacute;s in Istanbul before this one.</h2>
-    <div>
-      <p>For nearly six years we owned and ran two caf&eacute;s in Kad&#305;k&ouml;y, on the Asian side of Istanbul. We learned the trade there: early mornings, regulars who become friends, and how much a neighbourhood can come to rely on one good room.</p>
-      <p>Jijo is the London version of that idea. The coffee is specialty, the pace is calm, and the door is open to everyone.</p>
-    </div>
-  </div>
+<section class="hm-end" style="padding-top:90px">
+  <div class="hm-h2"><h2>A Community Hub With Good Coffee</h2>
+  <p>Jijo is a coffee shop built around the people who use it. The coffee is ethically sourced and carefully made, the walls show work by local artists, and everyone who comes through the door is welcome to stay as long as they like.</p></div>
 </section>
 
-<section class="sec">
+<section class="sec" style="padding-top:0">
   <p class="label">What we care about</p>
   <div class="three">
     <div class="reveal"><h3>Brewing</h3><p>We make the classics well and keep a slow bar for V60 and Chemex. Nothing fussy, just coffee that tastes the way it should.</p></div>
@@ -207,17 +177,12 @@ story = f'''
   </div>
 </section>
 
-<section class="sec sec-tight">
-  <p class="label">The room</p>
-  <div class="two">
-    <h2>Designed by us, built in natural stone.</h2>
-    <div>
-      <p>The shop is designed in-house, with stone floors and walls supplied and installed by <a class="link" href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a>. Clean lines, soft light and materials that get better with age.</p>
-    </div>
-  </div>
+<section class="hm-end" style="padding-top:96px">
+  <div class="hm-h2"><h2>Why a Hedgehog</h2>
+  <p>Jijo is the Kurdish word for hedgehog, the small animal in our logo. Hedgehogs are quiet, curious and out early looking for something good, which is a fair description of the people who open a coffee shop.</p></div>
 </section>
 '''
-page('story', 'Our story | Jijo Coffee, London', 'The story behind Jijo Coffee: two cafés in Istanbul, a move to London, and a specialty coffee shop built around its neighbourhood.', story,
+page('story', 'Our story | Jijo Coffee, London', 'Jijo Coffee is a community coffee shop opening in London: ethically sourced coffee, local art on the walls, and a name that means hedgehog in Kurdish.', story,
      small_hero('Our story', 'We are what we do', 'Coffee, a good room, and the people who come through the door.'), 'story')
 
 # ---------------------------------------------------------------- experiences

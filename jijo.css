@@ -47,3 +47,7 @@ footer{min-height:0}
 .related+.hm-green{margin-top:90px}
 .ct-strip{background:rgba(133,67,30,.55);border-color:rgba(247,241,232,.45);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
 .ct-strip a+a{border-left-color:rgba(247,241,232,.3)}.ct-strip a:hover{background:rgba(95,47,20,.55)}
+.ab-intro>img{border-radius:0;height:583px}
+.ab-resp.jj{background:var(--earth)}.ab-resp.jj:after{display:none}.ab-resp.jj .top p{color:#f3e3d6}.ab-resp.jj .cols{background:rgba(60,28,10,.32)}
+.ab-atelier{background:#fff}.ab-atelier h2{color:var(--earth)}.ab-atelier .txt{color:#6b4a35}.ab-atelier .txt p{font-size:13px;line-height:21px;letter-spacing:.9px}
+.ab-atelier .hbtn{background:var(--earth);color:#fff}.ab-atelier .hbtn:hover{background:#141312}

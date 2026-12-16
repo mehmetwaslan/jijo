@@ -200,7 +200,7 @@ def mitem(n, d, price, tags):
         sizes = ''
     t = '<p class="ch">' + ''.join(f'<i>{x}</i>' for x in tags) + '</p>' if tags else ''
     slug = n.lower().replace('&ouml;', 'o').replace(' ', '-')
-    ico = f'<img class="mico" src="{u('assets/menu/' + slug + '.svg')}" alt="" width="72" height="72" loading="lazy">' if exists('assets/menu/' + slug + '.svg') else ''
+    ico = f'<img class="mico" src="{u('assets/menu/' + slug + '.svg')}" alt="" width="92" height="92" loading="lazy">' if exists('assets/menu/' + slug + '.svg') else ''
     return f'<li{' class="has-ico"' if ico else ''}><div class="mtx"><div class="mh"><b>{n}</b>{top}</div><p>{d}</p>{sizes}{t}</div>{ico}</li>'
 
 

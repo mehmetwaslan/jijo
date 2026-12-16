@@ -210,7 +210,7 @@ menu = f'''
 <p class="mnote">Oat, soy and other plant-based milks are available for every drink. Please tell us about any allergies before you order. Prices are our opening guide and include VAT.</p>
 '''
 page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand-brewed filter coffee, matcha and iced drinks, loose-leaf tea, fresh pastries and sandwiches.', menu,
-     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu.webp', 'Barista steaming milk at the espresso machine for the Jijo Coffee menu',
+     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu-steaming-milk.webp', 'Barista steaming milk at the espresso machine for the Jijo Coffee menu',
                 strip='<nav class="ct-strip mstrip" aria-label="Menu sections">' + ''.join(f'<a href="#{g[0]}">{g[1]}</a>' for g in MENU) + '</nav>'), 'menu')
 
 # ---------------------------------------------------------------- story

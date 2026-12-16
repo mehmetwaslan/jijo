@@ -39,10 +39,10 @@ def page(slug, title, desc, body, hero=None, current=None):
 <link rel="icon" href="{u('assets/icon-32.png')}" sizes="32x32">
 <link rel="icon" href="{u('assets/mark.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{u('assets/icon-180.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Cormorant+Garamond:wght@500&family=Figtree:wght@400;500;700;900&family=Inter:wght@400;600;900&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{u('site.css')}?v=3">
+<link rel="stylesheet" href="{u('fonts.css')}?v=4">
+<link rel="stylesheet" href="{u('fonts2.css')}?v=4">
+<link rel="stylesheet" href="{u('marla.css')}?v=4">
+<link rel="stylesheet" href="{u('jijo.css')}?v=4">
 </head>
 <body>
 <header class="site-header">
@@ -53,8 +53,8 @@ def page(slug, title, desc, body, hero=None, current=None):
 '''
     cols = ''.join('<a href="%s">%s</a>' % (u(sl), n) for n, sl in NAV)
     foot = f'''
-<footer class="site-footer"><div class="in">
-  <div class="f-top"><h3 class="f-h">{OPENING}</h3><a class="f-cta" href="{u('menu')}">See the menu</a></div>
+<footer><div class="in">
+  <div class="f-top"><h3 class="f-h">{OPENING}</h3><a class="f-cta" href="{u('story')}">Our story</a></div>
   <p class="f-p">We are choosing our first home now. The address and the opening date will be announced here first.</p>
   <div class="f-box">
     <div class="f-tagwrap"><a href="{u()}"><img src="{u('assets/logo-lines.svg')}" alt="{SITE} logo" width="96" height="96" loading="lazy"></a>
@@ -64,19 +64,19 @@ def page(slug, title, desc, body, hero=None, current=None):
   </div>
   <div class="f-bot"><p>&copy; 2026 {SITE}</p><p class="s">Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a></p></div>
 </div></footer>
-<script src="{u('site.js')}?v=3" defer></script>
+<script src="{u('site.js')}?v=4" defer></script>
 </body>
 </html>
 '''
     path = os.path.join(OUT, 'index.html' if slug == '' else slug + '.html')
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(head + (hero or '') + '<main>' + body + '</main>' + foot)
+        f.write(head + (hero or '') + '<main class="hm">' + body + '</main>' + foot)
 
 
 def small_hero(eyebrow, title, sub):
-    return f'''<section class="hero hero-small">
-  <div class="hero-copy"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{sub}</p></div>
-</section>'''
+    return f'''<div class="hero tall">
+  <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>
+</div>'''
 
 
 def media(name):
@@ -86,7 +86,7 @@ def media(name):
 # ---------------------------------------------------------------- home
 home_hero = f'''<div class="hm-hero">
   <video autoplay muted loop playsinline preload="metadata" poster="{media('hero.jpg')}" aria-hidden="true"><source src="{media('hero.mp4')}" type="video/mp4"></video>
-  <div class="hm-copy"><p class="k">Specialty coffee. London.</p><p class="big">Brewing for<br>the community</p>
+  <div class="hm-copy"><p class="k">SPECIALTY COFFEE. LONDON.</p><p class="big">BREWING FOR<br>THE COMMUNITY</p>
   <p class="s">Careful coffee, fresh pastries and a calm room to sit in. {OPENING}</p></div>
 </div>'''
 
@@ -102,20 +102,20 @@ card_html = ''.join(
     for t, tag, loc, chips, img, alt, h in cards)
 
 home = f'''
-<div class="hm-band"><h1>Specialty coffee shop opening in London</h1>
+<div class="hm-band"><h1>SPECIALTY COFFEE SHOP OPENING IN LONDON</h1>
 <p>Coffee people know and love, made carefully, with room to sit and art on the walls.</p></div>
 
-<section class="hm-feat" id="welcome">
+<section class="hm-feat v2" id="welcome">
   <div class="hm-h2"><h2>All Fresh, All For You</h2>
   <p>Espresso done properly, filter brewed by hand, matcha and iced drinks all year, and loose-leaf tea. The pastries are fresh every morning and the sandwiches are made the same day.</p></div>
   <div class="hm-projs">{card_html}</div>
-  <p class="sv-links"><a class="sv-all" href="{u('menu')}">Full menu <span aria-hidden="true">&rarr;</span></a></p>
+  <p class="sv-links c pjb"><a class="sv-all" href="{u('menu')}">Full menu <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 
-<div class="hm-green"><p>{OPENING}</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
+<div class="hm-green"><p>CURIOUS WHAT WE WILL BE POURING?</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
 
 <section class="hm-split">
-  <div class="img"><img src="{u('assets/logo.svg')}" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="593" height="593" loading="lazy"></div>
+  <div class="img"><img src="{u('assets/logo.svg')}" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="593" height="593"></div>
   <div class="txt"><p class="kick">Our name</p><h2>Jijo Means Hedgehog</h2>
   <p>It is the Kurdish word for the small animal in our logo: quiet, curious and always out looking for something good. That is roughly how we feel about coffee.</p>
   <ul>
@@ -163,12 +163,12 @@ page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand
 
 # ---------------------------------------------------------------- story
 story = f'''
-<section class="hm-end" style="padding-top:90px">
+<section class="hm-feat v2">
   <div class="hm-h2"><h2>A Community Hub With Good Coffee</h2>
   <p>Jijo is a coffee shop built around the people who use it. The coffee is ethically sourced and carefully made, the walls show work by local artists, and everyone who comes through the door is welcome to stay as long as they like.</p></div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec">
   <p class="label">What we care about</p>
   <div class="three">
     <div class="reveal"><h3>Brewing</h3><p>We make the classics well and keep a slow bar for V60 and Chemex. Nothing fussy, just coffee that tastes the way it should.</p></div>
@@ -177,7 +177,7 @@ story = f'''
   </div>
 </section>
 
-<section class="hm-end" style="padding-top:96px">
+<section class="hm-feat v2">
   <div class="hm-h2"><h2>Why a Hedgehog</h2>
   <p>Jijo is the Kurdish word for hedgehog, the small animal in our logo. Hedgehogs are quiet, curious and out early looking for something good, which is a fair description of the people who open a coffee shop.</p></div>
 </section>

@@ -133,11 +133,11 @@ home = f'''
 <section class="hm-split">
   <div class="img"><img src="{media('jijo-hedgehog-cup.webp')}" alt="Hands holding a Jijo Coffee takeaway cup with the hedgehog logo" width="1536" height="1024" loading="lazy"></div>
   <div class="txt"><p class="kick">Our name</p><h2>Jijo Means Hedgehog</h2>
-  <p>It is the Kurdish word for the small animal in our logo: quiet, curious and always out looking for something good. That is roughly how we feel about coffee.</p>
+  <p>The small animal in our logo, and the temperament we aim for: unhurried, attentive and at home in its own neighbourhood. A coffee shop should belong to its street the same way.</p>
   <ul>
     <li>Careful coffee<small>Beans from roasters who can tell us where they came from.</small></li>
     <li>Somewhere to stay<small>Seats you can settle into, natural stone and warm light. Laptops and dogs welcome.</small></li>
-    <li>Part of the street<small>Work by local artists on the walls, tastings and small workshops.</small></li>
+    <li>A room for the neighbourhood<small>Local artists on the walls, a long table to share, tastings and workshops in the evenings.</small></li>
   </ul></div>
 </section>
 '''
@@ -216,9 +216,9 @@ page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand
 # ---------------------------------------------------------------- story
 story = f'''
 <section class="ab-intro"><div><p class="kick">Our story</p><h2>About Jijo Coffee</h2>
-<p>Jijo is a specialty coffee shop opening in London in 2027. The idea is simple and a little old-fashioned: make the coffee properly, bake fresh every morning, and give people a room they actually want to sit in.</p>
-<p>The name is the Kurdish word for hedgehog, the small animal in our logo. Hedgehogs are quiet, curious and out early looking for something good, which is a fair description of the people who open a coffee shop. It is also how we like to work: unhurried, paying attention, never louder than we need to be.</p>
-<p>We serve the coffees people know and love, a <a href="{u('menu#brew')}">slow bar</a> for anyone who wants to try something new, matcha and iced drinks all year, and the Turkish pastries we grew up with next to the croissants.</p></div>
+<p>Jijo began with a conviction about what a coffee shop is for. A good caf&eacute; is one of the few rooms left in a city where people who live side by side actually meet: the regular and the newcomer, the freelancer and the retired teacher, the artist and the person who has never bought a painting. The coffee is what brings them in. The room, and the people in it, are why they stay.</p>
+<p>So we are building ours around its community. The coffee is specialty grade and made with care, because that is the least a guest deserves. The walls are given to local artists, the long table is there to be shared, and the evenings belong to tastings, workshops and whatever our neighbours want to bring through the door.</p>
+<p>Our name means hedgehog: small, unhurried and quietly attentive, an animal that does its best work without making a fuss. It is the temperament we aim for behind the bar, from the first <a href="{u('menu#espresso')}">flat white</a> of the morning to the last pour at the <a href="{u('menu#brew')}">slow bar</a>.</p></div>
 <img src="{u('assets/logo.svg')}" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="1200" height="1200" loading="lazy"></section>
 
 <section class="ab-resp jj"><div class="top"><h2>How We Make Coffee</h2><p>Good coffee is mostly a matter of not rushing and not cutting corners. We weigh every dose, taste every morning before the doors open, and would rather make you one cup you remember than two you forget.</p></div>
@@ -230,13 +230,13 @@ story = f'''
 <div class="txt"><p><strong>Designed In-House</strong></p><p>Jijo is designed by its founder, an architectural designer, rather than by a shopfitting catalogue. The floors, walls and counter are natural stone, cut and installed by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a>, with warm timber, soft light and seats you can settle into.</p>
 <p><strong>Room to Sit, Room to Work</strong></p><p>There are tables for two, a long table for everyone else, sockets where you need them and no one hurrying you out. Laptops and dogs are welcome. So is doing nothing at all for an hour.</p>
 <p><strong>Walls That Belong to Local Artists</strong></p><p>The walls are a small gallery. A new local artist shows every few weeks, each with an opening evening, and the work is sold directly by the artist. See what else happens here on the <a href="{u('experiences')}">experiences</a> page.</p>
-<p><strong>Part of the Street</strong></p><p>A neighbourhood caf&eacute; earns its place one regular at a time. We want to know your order, keep the prices fair, and still be here in ten years.</p></div>
+<p><strong>A Community, Not a Customer Base</strong></p><p>A neighbourhood caf&eacute; earns its place one regular at a time. We want to know your name and your order, keep our prices fair, buy from the bakers and makers around us, and open our doors to the groups that hold a street together: the book club, the running club, the school fundraiser. In ten years we would like to be the place people cannot imagine the street without.</p></div>
 <a class="hbtn" href="{u('menu')}">SEE THE MENU</a>
 <p class="sig"><span>Jijo Coffee is a specialty coffee shop opening in London in 2027.</span></p></section>
 '''
 QSTATS = '<div class="qstats" aria-label="Jijo Coffee in numbers"><div><b>6</b><i></i><span>Ways to brew</span></div><div><b>26</b><i></i><span>On the menu</span></div><div><b>4</b><i></i><span>Bars</span></div><div><b>1</b><i></i><span>Hedgehog</span></div><div><b>2027</b><i></i><span>Opening in London</span></div></div>'
-page('story', 'Our story | Jijo Coffee, London', 'Jijo Coffee is a community coffee shop opening in London: ethically sourced coffee, local art on the walls, and a name that means hedgehog in Kurdish.', story,
-     small_hero('Our story', 'We are what we do', 'Coffee, a good room, and the people who come through the door.', 'assets/media/hero-story.webp', 'Jijo Coffee interior: stone counter, wooden chairs and a wall of framed art by local artists', strip=QSTATS), 'story')
+page('story', 'Our story | Jijo Coffee, London', 'Jijo Coffee is a community coffee shop opening in London in 2027: specialty coffee made with care, local art on the walls and a room built for its neighbourhood.', story,
+     small_hero('Our story', 'We are what we do', 'Specialty coffee, a considered room, and the community that gathers in it.', 'assets/media/hero-story.webp', 'Jijo Coffee interior: stone counter, wooden chairs and a wall of framed art by local artists', strip=QSTATS), 'story')
 
 # ---------------------------------------------------------------- experiences
 exp = f'''

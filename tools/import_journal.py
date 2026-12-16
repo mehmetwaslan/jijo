@@ -38,10 +38,20 @@ for x in posts:
         assert a > 0 and b > a
         cut = x['body'][a:b]
         x['body'] = x['body'][:a] + ('<!--photo-->' if '<!--photo-->' in cut else '') + x['body'][b:]
-        x['desc'] = 'Jijo means hedgehog in Kurdish. Founder Mehmet Aslan on slow brewing, Turkish pastries and building a small, warm café in London.'
+        x['desc'] = 'Jijo means hedgehog. Founder Mehmet Aslan on slow brewing, Turkish pastries and building a small, warm café for its neighbourhood in London.'
+        for a_, b_ in [
+            ('means hedgehog in Kurdish. That is', 'means hedgehog. That is'),
+            (' In Kurdish it is written jîjo. We chose the simple spelling for the sign and the cup, but the meaning travels with it.', ' We kept the spelling simple for the sign and the cup, and the meaning travels with it.'),
+            ('Jijo, written jîjo in Kurdish, means hedgehog.', 'Jijo means hedgehog.'),
+        ]:
+            assert a_ in x['body'], a_
+            x['body'] = x['body'].replace(a_, b_)
+        x['photos'][0]['caption'] = 'Jijo means hedgehog: small, unhurried, paying attention.'
     if x['slug'] == 'flat-white-vs-latte-vs-cappuccino':   # its first cover now heads the Menu page
         x['photos'][0] = {'alt': 'Barista steaming milk into silky microfoam for a flat white at the espresso machine',
                           'caption': 'Milk texture, not the name on the menu, is what separates the three drinks.',
                           'file': 'steaming-milk-flat-white-microfoam.webp'}
+for x in posts:
+    x['faq'] = [(q, a.replace('Jijo, written jîjo in Kurdish, means hedgehog.', 'Jijo means hedgehog.')) for q, a in x['faq']]
 json.dump(posts, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for x in posts: print(x['slug'], len(x['photos']), len(x['faq']), len(x['links']), len(x['body']))

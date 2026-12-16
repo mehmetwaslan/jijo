@@ -45,3 +45,5 @@ footer{min-height:0}
 .mgroup{scroll-margin-top:30px}
 .hm-green+footer{margin-top:0}
 .related+.hm-green{margin-top:90px}
+.ct-strip{background:rgba(133,67,30,.55);border-color:rgba(247,241,232,.45);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.ct-strip a+a{border-left-color:rgba(247,241,232,.3)}.ct-strip a:hover{background:rgba(95,47,20,.55)}

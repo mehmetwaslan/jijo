@@ -14,7 +14,7 @@ SITE = 'Jijo Coffee'
 OPENING = 'Opening in London in 2027'
 
 import json, hashlib
-VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js', 'assets/media/espresso-bar.svg', 'assets/media/brew-bar.svg', 'assets/media/signature-drinks.svg', 'assets/media/tea-bar.svg', 'assets/hedgehog.svg'))).hexdigest()[:8]
+VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js', 'assets/media/espresso-bar.svg', 'assets/media/brew-bar.svg', 'assets/media/signature-drinks.svg', 'assets/media/tea-bar.svg', 'assets/hedgehog.svg', 'assets/hedgehog-cream.svg'))).hexdigest()[:8]
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
 JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
 NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
@@ -106,10 +106,10 @@ def media(name):
 
 # ---------------------------------------------------------------- home
 home_hero = f'''<div class="hm-hero">
-  <a class="hm-news" href="{u('story')}" aria-label="Jijo Coffee opens in London in 2027. Read our story"><div aria-hidden="true"><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span><span><b>Soon</b> Jijo Coffee opens in London in 2027 &mdash; specialty coffee, fresh pastries and a room for the neighbourhood <i>Our story &rarr;</i></span></div></a>
   <video autoplay muted loop playsinline preload="metadata" poster="{media('hero.jpg')}" aria-hidden="true"><source src="{media('hero.mp4')}" type="video/mp4"></video>
   <div class="hm-copy mid"><p class="k">SPECIALTY COFFEE &middot; LONDON</p><p class="big">Brewing for the community</p>
   <p class="s">Careful coffee, fresh pastries and a calm room to sit in. {OPENING}</p></div>{SCRL}
+  <span class="hogrun" aria-hidden="true"><img src="{u('assets/hedgehog-cream.svg')}" alt="" width="120" height="63"></span>
 </div>'''
 
 cards = [

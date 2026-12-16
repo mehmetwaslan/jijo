@@ -85,7 +85,11 @@ def exists(rel):
 SCRL = '<a class="scrl" href="#main-start" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>'
 
 
-def small_hero(eyebrow, title, sub, img=None, alt='', pos='50% 50%', strip=''):
+def small_hero(eyebrow, title, sub, img=None, alt='', pos='50% 50%', strip='', video=None):
+    if video:
+        return f'''<div class="hero cover tall full"><video autoplay muted loop playsinline preload="metadata" poster="{u(video[1])}" aria-label="{html.escape(alt)}"><source src="{u(video[0])}" type="video/mp4"></video>
+  <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>{strip}{SCRL}
+</div>'''
     if img and exists(img):
         return f'''<div class="hero cover tall full" style="--pos:{pos}"><img src="{u(img)}" alt="{html.escape(alt)}" width="1536" height="1024" fetchpriority="high">
   <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>{strip}{SCRL}
@@ -297,7 +301,7 @@ shop = f'''
 <div class="hm-green"><p>THE SHELF OPENS WITH THE SHOP IN 2027</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
 '''
 page('shop', 'Shop | Coffee beans, mugs and brewing gear | Jijo Coffee, London', 'Coffee beans, hedgehog mugs, V60 kits, totes and artist prints from Jijo Coffee, on the shelf when the London shop opens in 2027.', shop,
-     small_hero('Shop', 'Something to take home', 'Beans, mugs and things made with local artists.', 'assets/media/hero-shop.webp', 'Cold brew drip tower on the counter at Jijo Coffee, one of the brewers sold in the shop'), 'shop')
+     small_hero('Shop', 'Something to take home', 'Beans, mugs and things made with local artists.', alt='Coffee farm at sunrise, ripe coffee cherries and a jute sack of freshly picked coffee', video=('assets/media/coffee-origin.mp4', 'assets/media/coffee-origin.jpg')), 'shop')
 
 # ---------------------------------------------------------------- journal
 SHORT = {

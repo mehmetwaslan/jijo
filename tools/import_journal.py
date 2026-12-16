@@ -39,5 +39,9 @@ for x in posts:
         cut = x['body'][a:b]
         x['body'] = x['body'][:a] + ('<!--photo-->' if '<!--photo-->' in cut else '') + x['body'][b:]
         x['desc'] = 'Jijo means hedgehog in Kurdish. Founder Mehmet Aslan on slow brewing, Turkish pastries and building a small, warm café in London.'
+    if x['slug'] == 'flat-white-vs-latte-vs-cappuccino':   # its first cover now heads the Menu page
+        x['photos'][0] = {'alt': 'Barista steaming milk into silky microfoam for a flat white at the espresso machine',
+                          'caption': 'Milk texture, not the name on the menu, is what separates the three drinks.',
+                          'file': 'steaming-milk-flat-white-microfoam.webp'}
 json.dump(posts, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for x in posts: print(x['slug'], len(x['photos']), len(x['faq']), len(x['links']), len(x['body']))

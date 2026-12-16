@@ -87,7 +87,7 @@ SCRL = '<a class="scrl" href="#main-start" aria-label="Scroll down"><svg viewBox
 
 def small_hero(eyebrow, title, sub, img=None, alt='', pos='50% 50%', strip='', video=None):
     if video:
-        return f'''<div class="hero cover tall full"><video autoplay muted loop playsinline preload="metadata" poster="{u(video[1])}" aria-label="{html.escape(alt)}"><source src="{u(video[0])}" type="video/mp4"></video>
+        return f'''<div class="hero cover tall full vid"><video autoplay muted loop playsinline preload="metadata" poster="{u(video[1])}" aria-label="{html.escape(alt)}"><source src="{u(video[0])}" type="video/mp4"></video>
   <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>{strip}{SCRL}
 </div>'''
     if img and exists(img):
@@ -199,7 +199,9 @@ def mitem(n, d, price, tags):
         top = f'<span class="pr">&pound;{price}</span>'
         sizes = ''
     t = '<p class="ch">' + ''.join(f'<i>{x}</i>' for x in tags) + '</p>' if tags else ''
-    return f'<li><div class="mh"><b>{n}</b>{top}</div><p>{d}</p>{sizes}{t}</li>'
+    slug = n.lower().replace('&ouml;', 'o').replace(' ', '-')
+    ico = f'<img class="mico" src="{u('assets/menu/' + slug + '.svg')}" alt="" width="72" height="72" loading="lazy">' if exists('assets/menu/' + slug + '.svg') else ''
+    return f'<li{' class="has-ico"' if ico else ''}><div class="mtx"><div class="mh"><b>{n}</b>{top}</div><p>{d}</p>{sizes}{t}</div>{ico}</li>'
 
 
 def mgroup(g):

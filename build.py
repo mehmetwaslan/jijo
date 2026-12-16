@@ -107,10 +107,10 @@ home_hero = f'''<div class="hm-hero">
 </div>'''
 
 cards = [
-    ('Espresso bar', 'Hot and iced', 'The classics, made properly', ['Flat white', 'Latte', 'Cortado', 'Mocha'], 'espresso.webp', 'Milk being poured into a flat white at the Jijo espresso bar', 'menu#espresso'),
-    ('Brew bar', 'Slow coffee', 'One cup at a time', ['V60', 'Chemex', 'AeroPress', 'Cold brew'], 'brewing.webp', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
-    ('Signature drinks', 'Seasonal', 'Changes with the weather', ['Matcha latte', 'Iced latte', 'Lemonade'], 'signature.webp', 'Jijo signature drinks: matcha latte, iced coffee and lemonade', 'menu#signature'),
-    ('Tea bar', 'Loose leaf', 'Black, green and herbal', ['Oolong', 'Herbal infusions', 'Iced tea'], 'tea.webp', 'Loose-leaf tea served in a glass pot at the Jijo tea bar', 'menu#tea'),
+    ('Espresso bar', 'Hot and iced', 'The classics, made properly', ['Flat white', 'Latte', 'Cortado', 'Mocha'], 'espresso-bar.webp', 'Milk being poured into a flat white at the Jijo espresso bar', 'menu#espresso'),
+    ('Brew bar', 'Slow coffee', 'One cup at a time', ['V60', 'Chemex', 'AeroPress', 'Cold brew'], 'brewing-bar.webp', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
+    ('Signature drinks', 'Seasonal', 'Changes with the weather', ['Matcha latte', 'Iced latte', 'Lemonade'], 'signature-bar.webp', 'Jijo signature drinks: matcha latte, iced coffee and lemonade', 'menu#signature'),
+    ('Tea bar', 'Loose leaf', 'Black, green and herbal', ['Oolong', 'Herbal infusions', 'Iced tea'], 'tea-bar.webp', 'Loose-leaf tea served in a glass pot at the Jijo tea bar', 'menu#tea'),
 ]
 card_html = ''.join(
     f'<a class="hm-proj" href="{u(h)}"><span class="hm-ph"><img src="{media(img)}" alt="{alt}" loading="lazy" width="800" height="600"><em>{tag}</em></span>'
@@ -118,8 +118,8 @@ card_html = ''.join(
     for t, tag, loc, chips, img, alt, h in cards)
 
 home = f'''
-<div class="hm-band"><h1>SPECIALTY COFFEE SHOP OPENING IN LONDON</h1>
-<p>Coffee people know and love, made carefully, with room to sit and art on the walls.</p></div>
+<div class="hm-band"><img src="{media('dark-emperador-marble.webp')}" alt="" width="1920" height="1080"><div><h1>SPECIALTY COFFEE SHOP OPENING IN LONDON</h1>
+<p>Coffee people know and love, made carefully, with room to sit and art on the walls.</p></div></div>
 
 <section class="hm-feat v2" id="welcome">
   <div class="hm-h2"><h2>All Fresh, All For You</h2>
@@ -131,7 +131,7 @@ home = f'''
 <div class="hm-green"><p>CURIOUS WHAT WE WILL BE POURING?</p><a class="hbtn" href="{u('menu')}">SEE THE MENU</a></div>
 
 <section class="hm-split">
-  <div class="img"><img src="{media('jijo-hedgehog-cup.webp')}" alt="Hands holding a Jijo Coffee takeaway cup with the hedgehog logo" width="1536" height="1024" loading="lazy"></div>
+  <div class="img"><img src="{media('jijo-logo-takeaway-cup.webp')}" alt="Hands holding a Jijo Coffee takeaway cup with the hedgehog logo" width="1536" height="1024" loading="lazy"></div>
   <div class="txt"><p class="kick">Our name</p><h2>Jijo Means Hedgehog</h2>
   <p>The small animal in our logo, and the temperament we aim for: unhurried, attentive and at home in its own neighbourhood. A coffee shop should belong to its street the same way.</p>
   <ul>

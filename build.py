@@ -13,7 +13,8 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'Jijo Coffee'
 OPENING = 'Opening in London in 2027'
 
-import json
+import json, hashlib
+VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js'))).hexdigest()[:8]
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
 JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
 NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
@@ -42,10 +43,10 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
 <link rel="icon" href="{u('assets/icon-32.png')}" sizes="32x32">
 <link rel="icon" href="{u('assets/mark.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{u('assets/icon-180.png')}">
-<link rel="stylesheet" href="{u('fonts.css')}?v=4">
-<link rel="stylesheet" href="{u('fonts2.css')}?v=4">
-<link rel="stylesheet" href="{u('marla.css')}?v=4">
-<link rel="stylesheet" href="{u('jijo.css')}?v=4">
+<link rel="stylesheet" href="{u('fonts.css')}?v={VER}">
+<link rel="stylesheet" href="{u('fonts2.css')}?v={VER}">
+<link rel="stylesheet" href="{u('marla.css')}?v={VER}">
+<link rel="stylesheet" href="{u('jijo.css')}?v={VER}">
 {extra_head}
 </head>
 <body>
@@ -68,7 +69,7 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
   </div>
   <div class="f-bot"><p>&copy; 2026 {SITE}</p><p class="s">Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a></p></div>
 </div></footer>
-<script src="{u('site.js')}?v=4" defer></script>
+<script src="{u('site.js')}?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -346,7 +347,7 @@ if JOURNAL:
         body = body.replace('<!--photo-->', second)
         heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
         toc = '<details class="toc"><summary>Contents</summary><ol>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads) + '</ol></details>'
-        nxt = ''.join(f'<li><a href="{u(h.strip('/'))}">{t}</a></li>' for t, h in p['links'])
+        nxt = ''.join(f'<li><a href="{u(h.strip('/'))}">{t}</a></li>' for t, h in p['links'] if exists(h.strip('/') + '.html') or h.strip('/').startswith('journal/'))
         rel = [BY[h.split('/')[-1]] for t, h in p['links'] if h.startswith('/journal/') and h.split('/')[-1] in BY]
         rel += [q for q in POSTS if q is not p and q not in rel]
         relcards = ''.join(

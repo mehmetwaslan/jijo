@@ -58,3 +58,5 @@ footer{min-height:0}
 .mico{display:block;width:92px;height:92px}
 .hero.cover.vid:after{background:linear-gradient(180deg,rgba(34,58,40,.78) 0%,rgba(34,58,40,.52) 45%,rgba(24,44,30,.78) 100%)}
 @media(max-width:820px){.mlist li.has-ico{grid-template-columns:1fr 64px;gap:12px}.mico{width:64px;height:64px}}
+@media(max-width:820px){.menu2{display:flex;flex-direction:column}.menu2 .mcol{display:contents}#espresso{order:1}#brew{order:2}#signature{order:3}#tea{order:4}#food{order:5}
+.ab-intro>img{height:auto;aspect-ratio:1}}

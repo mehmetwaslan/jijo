@@ -1,0 +1,41 @@
+"""Turns the blog pack (pandoc HTML of the .docx) into journal.json for build.py."""
+import re, json, sys, html
+src = open(sys.argv[1], encoding='utf-8').read()
+parts = [p for p in re.split(r'(?=<h1)', src) if 'SEO field' in p]
+txt = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
+posts = []
+for p in parts:
+    title = txt(re.search(r'<h1[^>]*>(.*?)</h1>', p, re.S).group(1))
+    seo = dict((txt(a), txt(b)) for a, b in re.findall(r'<tr[^>]*>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>', p[:p.find('</table>')], re.S))
+    strip_n = lambda s: re.sub(r'\s*\(\d+ chars\)$', '', s)
+    slug = seo['Slug'].split('/')[-1]
+    # photo slots: alt, caption, filename
+    photos = []
+    for m in re.finditer(r'<p><img[^>]*alt="([^"]*)"[^>]*/></p>\s*<p><em>(.*?)</em></p>\s*<table>.*?<th>([^<]*\.webp)</th>.*?</table>\s*<p><strong>[^<]*source[^<]*</strong>.*?</p>', p, re.S):
+        photos.append({'alt': html.unescape(m.group(1)), 'caption': txt(m.group(2)), 'file': m.group(3).strip()})
+    body = p[p.find('</table>') + 8:]
+    n = [0]
+    def slot(m):
+        n[0] += 1
+        return '' if n[0] == 1 else '<!--photo-->'      # first photo is the hero
+    body = re.sub(r'<p><img[^>]*/></p>\s*<p><em>.*?</em></p>\s*<table>.*?</table>\s*<p><strong>[^<]*source[^<]*</strong>.*?</p>', slot, body, flags=re.S)
+    links = re.findall(r'<li><p>“(.*?)” → (/[^<\s]*)</p></li>', body)
+    body = body[:body.find('<h2 id="internal-links-to-add">')]
+    body = body.replace('<p><em>Publish visibly on the page and mark up with FAQPage schema, word for word.</em></p>', '')
+    body = re.sub(r'<colgroup>.*?</colgroup>', '', body, flags=re.S)
+    body = re.sub(r' class="(header|odd|even)"', '', body)
+    body = re.sub(r'</?u>', '', body)
+    body = re.sub(r'<(/?)strong>', r'<\1b>', body) if False else body
+    faq = [(txt(q), txt(a)) for q, a in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>', body[body.find('frequently-asked-questions'):], re.S)]
+    posts.append({'slug': slug, 'title': title, 'meta_title': strip_n(seo['Meta title']), 'desc': strip_n(seo['Meta description']),
+                  'keyword': seo['Target keyword'], 'photos': photos, 'links': links, 'faq': faq, 'body': body.strip()})
+# site edits: the founder's CV belongs in the bank plan, not on the site
+for x in posts:
+    if x['slug'] == 'the-hedgehog-story-what-jijo-means':
+        a = x['body'].find('<h2 id="where-we-come-from">'); b = x['body'].find('<h2', a + 10)
+        assert a > 0 and b > a
+        x['body'] = x['body'][:a] + x['body'][b:]
+        x['body'] = x['body'].replace('<!--photo-->', '', 1) if x['body'].count('<!--photo-->') == 0 else x['body']
+        x['desc'] = 'Jijo means hedgehog in Kurdish. Founder Mehmet Aslan on slow brewing, Turkish pastries and building a small, warm café in London.'
+json.dump(posts, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for x in posts: print(x['slug'], len(x['photos']), len(x['faq']), len(x['links']), len(x['body']))

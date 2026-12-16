@@ -13,14 +13,17 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'Jijo Coffee'
 OPENING = 'Opening in London in 2027'
 
-NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')]
+import json
+POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
+JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['slug'] + '.webp')) for p in POSTS)
+NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
 
 
 def u(path=''):
     return (BASE + '/' + path) if path else (BASE + '/')
 
 
-def page(slug, title, desc, body, hero=None, current=None):
+def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
     nav = ''.join('<a href="%s"%s>%s</a>' % (u(s), ' aria-current="page"' if s == current else '', n) for n, s in NAV)
     robots = '<meta name="robots" content="noindex">' if NOINDEX else ''
     head = f'''<!doctype html>
@@ -43,6 +46,7 @@ def page(slug, title, desc, body, hero=None, current=None):
 <link rel="stylesheet" href="{u('fonts2.css')}?v=4">
 <link rel="stylesheet" href="{u('marla.css')}?v=4">
 <link rel="stylesheet" href="{u('jijo.css')}?v=4">
+{extra_head}
 </head>
 <body>
 <header class="site-header">
@@ -69,12 +73,18 @@ def page(slug, title, desc, body, hero=None, current=None):
 </html>
 '''
     path = os.path.join(OUT, 'index.html' if slug == '' else slug + '.html')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
         f.write(head + (hero or '') + '<main class="hm">' + body + '</main>' + foot)
 
 
-def small_hero(eyebrow, title, sub):
-    return f'''<div class="hero tall">
+def exists(rel):
+    return os.path.exists(os.path.join(OUT, rel))
+
+
+def small_hero(eyebrow, title, sub, img=None, alt=''):
+    pic = f'<img src="{u(img)}" alt="{html.escape(alt)}" width="1920" height="1200" fetchpriority="high">' if img and exists(img) else ''
+    return f'''<div class="hero tall{'' if pic else ' plain'}">{pic}
   <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>
 </div>'''
 
@@ -159,7 +169,7 @@ menu = f'''
 </section>
 '''
 page('menu', 'Menu | Jijo Coffee, London', 'The Jijo Coffee menu: espresso, hand-brewed filter coffee, matcha and iced drinks, loose-leaf tea, fresh pastries and sandwiches.', menu,
-     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.'), 'menu')
+     small_hero('Menu', 'What we serve', 'Coffee first, and something good to go with it.', 'assets/media/hero-menu.webp', 'Croissants and pastries on the counter at Jijo Coffee'), 'menu')
 
 # ---------------------------------------------------------------- story
 story = f'''
@@ -183,7 +193,7 @@ story = f'''
 </section>
 '''
 page('story', 'Our story | Jijo Coffee, London', 'Jijo Coffee is a community coffee shop opening in London: ethically sourced coffee, local art on the walls, and a name that means hedgehog in Kurdish.', story,
-     small_hero('Our story', 'We are what we do', 'Coffee, a good room, and the people who come through the door.'), 'story')
+     small_hero('Our story', 'We are what we do', 'Coffee, a good room, and the people who come through the door.', 'assets/media/hero-story.webp', 'Warm-lit coffee shop interior with stone floor and seating'), 'story')
 
 # ---------------------------------------------------------------- experiences
 exp = f'''
@@ -198,7 +208,7 @@ exp = f'''
 </section>
 '''
 page('experiences', 'Experiences | Jijo Coffee, London', 'Coffee tastings, home-brewing workshops and rotating exhibitions by local artists at Jijo Coffee in London.', exp,
-     small_hero('Experiences', 'More than a cup', 'Tastings, workshops and art, all in one room.'), 'experiences')
+     small_hero('Experiences', 'More than a cup', 'Tastings, workshops and art, all in one room.', 'assets/media/hero-experiences.webp', 'Coffee tasting table with cupping bowls and spoons'), 'experiences')
 
 # ---------------------------------------------------------------- shop
 shop = f'''
@@ -213,7 +223,71 @@ shop = f'''
 </section>
 '''
 page('shop', 'Shop | Jijo Coffee, London', 'Coffee beans, hedgehog mugs, brewing gear and artist prints from Jijo Coffee, available when the London shop opens.', shop,
-     small_hero('Shop', 'Something to take home', 'Beans, mugs and things made with local artists.'), 'shop')
+     small_hero('Shop', 'Something to take home', 'Beans, mugs and things made with local artists.', 'assets/media/hero-shop.webp', 'Coffee bags and mugs on a shelf'), 'shop')
+
+# ---------------------------------------------------------------- journal
+SHORT = {
+    'flat-white-vs-latte-vs-cappuccino': ('Flat White, Latte or Cappuccino', 'Milk drinks'),
+    'v60-pour-over-coffee-guide': ('How to Brew a V60', 'Brewing'),
+    'matcha-latte-guide': ('Matcha Latte Guide', 'Matcha'),
+    'turkish-pastries-with-coffee': ('Turkish Pastries with Coffee', 'Food'),
+    'cold-brew-vs-iced-coffee': ('Cold Brew vs Iced Coffee', 'Cold drinks'),
+    'aeropress-vs-chemex-vs-french-press': ('AeroPress, Chemex or French Press', 'Brewing'),
+    'how-to-choose-coffee-beans-single-origin': ('How to Choose Coffee Beans', 'Beans'),
+    'why-specialty-coffee-costs-more-london': ('Why Specialty Coffee Costs More', 'London'),
+    'working-from-a-cafe-etiquette': ('Working from a Caf&eacute;', 'Caf&eacute; life'),
+    'the-hedgehog-story-what-jijo-means': ('The Hedgehog Story', 'Jijo'),
+}
+BY = {p['slug']: p for p in POSTS}
+
+
+def jimg(slug, n=1):
+    return 'assets/journal/%s%s.webp' % (slug, '' if n == 1 else '-2')
+
+
+if JOURNAL:
+    import re
+    cards = ''.join(
+        f'<a class="otile" href="{u('journal/' + p['slug'])}"><img src="{u(jimg(p['slug']))}" alt="{html.escape(p['photos'][0]['alt'])}" width="1672" height="941" loading="lazy" decoding="async">'
+        f'<small>{SHORT[p['slug']][1]}</small><em class="arr" aria-hidden="true">&rarr;</em><span><b>{SHORT[p['slug']][0]}</b><i>{html.escape(p['desc'])}</i></span></a>' for p in POSTS)
+    jbody = f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="{u()}">Home</a><span>&gt;</span><b>Journal</b></nav>
+<section class="related pgrid tiles sq"><div class="rel-head"><h2>The Jijo Journal</h2><div class="rel-text"><p>Plain-spoken guides to the drinks on our menu, brewing at home, and the pastries that go with them.</p></div></div>
+<div class="cards">{cards}</div></section>'''
+    page('journal', 'Journal | Coffee guides from Jijo Coffee, London', 'Coffee guides from Jijo Coffee in London: flat white vs latte, V60 and matcha at home, cold brew, choosing beans and Turkish pastries.', jbody,
+         small_hero('Journal', 'Journal', 'Notes on coffee, brewing and pastry.', 'assets/media/hero-journal.webp', 'Open notebook beside coffee and a pastry on a marble table'), 'journal')
+
+    for p in POSTS:
+        slug = p['slug']; body = p['body']
+        # links written for sub-pages
+        second = ''
+        if len(p['photos']) > 1 and exists(jimg(slug, 2)):
+            ph = p['photos'][1]
+            second = f'<figure><img src="{u(jimg(slug, 2))}" alt="{html.escape(ph['alt'])}" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>{html.escape(ph['caption'])}</figcaption></figure>'
+        body = body.replace('<!--photo-->', second)
+        heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+        toc = '<details class="toc"><summary>Contents</summary><ol>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads) + '</ol></details>'
+        nxt = ''.join(f'<li><a href="{u(h.strip('/'))}">{t}</a></li>' for t, h in p['links'])
+        rel = [BY[h.split('/')[-1]] for t, h in p['links'] if h.startswith('/journal/') and h.split('/')[-1] in BY]
+        rel += [q for q in POSTS if q is not p and q not in rel]
+        relcards = ''.join(
+            f'<a class="card pcard" href="{u('journal/' + q['slug'])}"><img src="{u(jimg(q['slug']))}" alt="{html.escape(q['photos'][0]['alt'])}" width="1672" height="941" loading="lazy" decoding="async"><b>{SHORT[q['slug']][0]}</b><small>{SHORT[q['slug']][1]}</small></a>' for q in rel[:3])
+        ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]}, ensure_ascii=False)
+        ld2 = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': p['title'], 'description': p['desc'],
+                          'author': {'@type': 'Person', 'name': 'Mehmet Aslan'}, 'publisher': {'@type': 'Organization', 'name': SITE},
+                          'datePublished': '2026-12-16'}, ensure_ascii=False)
+        ph = p['photos'][0]
+        hero = f'''<div class="hero tall"><img src="{u(jimg(slug))}" alt="{html.escape(ph['alt'])}" width="1672" height="941" fetchpriority="high">
+  <div class="hero-copy"><h1>{html.escape(p['title'])}</h1><p>{html.escape(ph['caption'])}</p></div></div>'''
+        abody = f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="{u()}">Home</a><span>&gt;</span><a href="{u('journal')}">Journal</a><span>&gt;</span><b>{SHORT[slug][0]}</b></nav>
+<p class="byline">By <b>Mehmet Aslan</b>, founder of Jijo Coffee <span>&middot;</span> Published <time datetime="2026-12-16">16 Dec 2026</time></p>
+<div class="article-wrap one gd"><article class="prose gd">{toc}{body}
+<h2 id="read-next">Read next</h2><ul>{nxt}</ul></article></div>
+<section class="related"><div class="rel-head"><h2>More from the Journal</h2></div><div class="cards three">{relcards}</div></section>
+<section class="help"><h3>Curious what we will be pouring?</h3><p>Have a look at the menu we are opening with in London in 2027.</p>
+<div class="cta"><a class="btn solid" href="{u('menu')}">See the menu</a><a class="btn" href="{u('journal')}">All journal posts</a></div></section>'''
+        page('journal/' + slug, p['meta_title'], p['desc'], abody, hero, 'journal',
+             f'<script type="application/ld+json">{ld}</script><script type="application/ld+json">{ld2}</script>')
 
 # ---------------------------------------------------------------- 404, robots, sitemap
 page('404', 'Page not found | Jijo Coffee', 'This page could not be found.', f'<section class="sec"><p class="note">That page is not here. <a class="link" href="{u()}">Go back home</a>.</p></section>',

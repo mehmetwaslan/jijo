@@ -111,7 +111,7 @@ home_hero = f'''<div class="hm-hero">
 </div>'''
 
 cards = [
-    ('Espresso bar', 'Hot and iced', 'The classics, made properly', ['Flat white', 'Latte', 'Cortado', 'Mocha'], 'espresso-bar.webp', 'Milk being poured into a flat white at the Jijo espresso bar', 'menu#espresso'),
+    ('Espresso bar', 'Hot and iced', 'The classics, made properly', ['Flat white', 'Latte', 'Cortado', 'Mocha'], 'espresso-bar.svg', 'Line drawing of the Jijo espresso bar: an espresso machine pulling a shot and milk poured into a flat white', 'menu#espresso'),
     ('Brew bar', 'Slow coffee', 'One cup at a time', ['V60', 'Chemex', 'AeroPress', 'Cold brew'], 'brewing-bar.webp', 'Filter coffee being brewed by hand at the Jijo brew bar', 'menu#brew'),
     ('Signature drinks', 'Seasonal', 'Changes with the weather', ['Matcha latte', 'Iced latte', 'Lemonade'], 'signature-bar.webp', 'Jijo signature drinks: matcha latte, iced coffee and lemonade', 'menu#signature'),
     ('Tea bar', 'Loose leaf', 'Black, green and herbal', ['Oolong', 'Herbal infusions', 'Iced tea'], 'tea-bar.webp', 'Loose-leaf tea served in a glass pot at the Jijo tea bar', 'menu#tea'),

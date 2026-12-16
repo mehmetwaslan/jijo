@@ -1,3 +1,4 @@
+import math, random
 #!/usr/bin/env python3
 """Static build of the Jijo Coffee site.
 
@@ -34,12 +35,42 @@ def hog_inline():
     return s.replace('\n', '')
 
 
+def _ground(f):
+    # height of the hand-drawn ground line (px, down is positive) at fraction f of the walk
+    # flat: the line is straight, only the hand wobble of the stroke remains
+    return 0.0
+
+
+def _walk_f(t):
+    # where the hedgehog is (fraction of the walk) at t percent of the loop; mirrors @keyframes logoWalk
+    if t <= 16: return .344 * t / 16
+    if t <= 19: return .344
+    if t <= 49.5: return .344 + .656 * (t - 19) / 30.5
+    if t <= 72: return 1 - .479 * (t - 49.5) / 22.5
+    if t <= 75: return .521
+    if t <= 99.5: return .521 * (1 - (t - 75) / 24.5)
+    return 0.0
+
+
+def hog_ground():
+    rnd = random.Random(7)
+    pts = []
+    for i in range(0, 108):
+        f = i / 100
+        pts.append('%d %.1f' % (i * 10, _ground(min(f, 1.0)) + rnd.uniform(-.45, .45)))
+    line = ('<svg class="hogground" viewBox="0 -8 1000 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            '<path d="M' + ' L'.join(pts) + '" fill="none" stroke="#f7f1e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>')
+    ts = sorted(set(list(range(0, 100)) + [16, 19, 49.5, 72, 75, 99.5, 100]))
+    kf = ''.join('%s%%{transform:translateY(calc(%.1fpx*var(--a)))}' % (('%g' % t), _ground(_walk_f(t))) for t in ts)
+    return line, '<style>@keyframes logoRoam{' + kf + '}</style>'
+
+
 def brand_img(slug):
     alt = f'{SITE} logo: a hand-drawn hedgehog above the word jijo'
     if slug != '':
         return f'<img src="{u('assets/logo-cream.svg')}" alt="{alt}" width="112" height="112">'
     return (f'<img src="{u('assets/logo-word-cream.svg')}?v={VER}" alt="{alt}" width="112" height="112">'
-            f'<span class="hogstep" aria-hidden="true">{hog_inline()}</span>')
+            f'{hog_ground()[0]}<span class="hogstep" aria-hidden="true"><span class="hogy">{hog_inline()}</span></span>{hog_ground()[1]}')
 
 
 def page(slug, title, desc, body, hero=None, current=None, extra_head=''):

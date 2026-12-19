@@ -17,7 +17,7 @@ SITE = 'Jijo Coffee'
 OPENING = 'Opening in London in 2027'
 
 import json, hashlib
-VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js', 'assets/media/espresso-bar.svg', 'assets/media/brew-bar.svg', 'assets/media/signature-drinks.svg', 'assets/media/tea-bar.svg', 'assets/hedgehog.svg', 'assets/hedgehog-cream.svg', 'assets/logo-hog-cream.svg', 'assets/logo-word-cream.svg'))).hexdigest()[:8]
+VER = hashlib.md5(b''.join(open(os.path.join(OUT, f), 'rb').read() for f in ('jijo.css', 'marla.css', 'site.js', 'assets/media/espresso-bar.svg', 'assets/media/brew-bar.svg', 'assets/media/signature-drinks.svg', 'assets/media/tea-bar.svg', 'assets/hedgehog.svg', 'assets/hedgehog-cream.svg', 'assets/logo-hog-cream.svg', 'assets/logo-word-cream.svg', 'assets/logo.svg', 'assets/mark.svg', 'assets/shop/mug.svg'))).hexdigest()[:8]
 POSTS = json.load(open(os.path.join(OUT, 'journal.json'), encoding='utf-8'))
 JOURNAL = all(os.path.exists(os.path.join(OUT, 'assets/journal', p['photos'][0]['file'])) for p in POSTS)
 NAV = [('Menu', 'menu'), ('Our story', 'story'), ('Experiences', 'experiences'), ('Shop', 'shop')] + ([('Journal', 'journal')] if JOURNAL else [])
@@ -93,11 +93,11 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{ORIGIN}/assets/og.png">
+<meta property="og:image" content="{ORIGIN}/assets/og.png?v={VER}">
 <meta name="theme-color" content="#85431E">
-<link rel="icon" href="{u('assets/icon-32.png')}" sizes="32x32">
-<link rel="icon" href="{u('assets/mark.svg')}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{u('assets/icon-180.png')}">
+<link rel="icon" href="{u('assets/icon-32.png')}?v={VER}" sizes="32x32">
+<link rel="icon" href="{u('assets/mark.svg')}?v={VER}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{u('assets/icon-180.png')}?v={VER}">
 <link rel="stylesheet" href="{u('fonts.css')}?v={VER}">
 <link rel="stylesheet" href="{u('fonts2.css')}?v={VER}">
 <link rel="stylesheet" href="{u('marla.css')}?v={VER}">
@@ -282,7 +282,7 @@ story = f'''
 <p>Jijo began with a conviction about what a coffee shop is for. A good caf&eacute; is one of the few rooms left in a city where people who live side by side actually meet: the regular and the newcomer, the freelancer and the retired teacher, the artist and the person who has never bought a painting. The coffee is what brings them in. The room, and the people in it, are why they stay.</p>
 <p>So we are building ours around its community. The coffee is specialty grade and made with care, because that is the least a guest deserves. The walls are given to local artists, the long table is there to be shared, and the evenings belong to tastings, workshops and whatever our neighbours want to bring through the door.</p>
 <p>Our name means hedgehog: small, unhurried and quietly attentive, an animal that does its best work without making a fuss. It is the temperament we aim for behind the bar, from the first <a href="{u('menu#espresso')}">flat white</a> of the morning to the last pour at the <a href="{u('menu#brew')}">slow bar</a>.</p></div>
-<img src="{u('assets/logo.svg')}" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="1200" height="1200" loading="lazy"></section>
+<img src="{u('assets/logo.svg')}?v={VER}" alt="The Jijo Coffee logo: a hand-drawn hedgehog above the word jijo on an earth-brown square" width="1200" height="1200" loading="lazy"></section>
 
 <section class="ab-resp jj"><div class="top"><h2>How We Make Coffee</h2><p>Good coffee is mostly a matter of not rushing and not cutting corners. We weigh every dose, taste every morning before the doors open, and would rather make you one cup you remember than two you forget.</p></div>
 <div class="cols"><div><h3>Brewing</h3><p>The classics from the espresso machine, and six ways to brew by hand: V60, Chemex, AeroPress, French press, syphon and a batch brewer for when you are in a hurry.</p></div>
@@ -349,7 +349,7 @@ PRODUCTS = [
     ('tote', 'Hedgehog Tote', 'Heavy cotton &middot; &pound;12', 'Line drawing of a Jijo Coffee cotton tote bag with the hedgehog logo'),
     ('print', 'Artist Prints', 'By the artists on our walls &middot; from &pound;25', 'Line drawing of a framed hedgehog print sold at Jijo Coffee'),
 ]
-pcards = ''.join(f'<div class="card pcard"><img src="{u('assets/shop/' + f + '.svg')}" alt="{alt}" width="800" height="800" loading="lazy"><b>{n}</b><small>{d}</small></div>' for f, n, d, alt in PRODUCTS)
+pcards = ''.join(f'<div class="card pcard"><img src="{u('assets/shop/' + f + '.svg')}?v={VER}" alt="{alt}" width="800" height="800" loading="lazy"><b>{n}</b><small>{d}</small></div>' for f, n, d, alt in PRODUCTS)
 shop = f'''
 <section class="hm-feat v2">
   <div class="hm-h2"><h2>Something to Take Home</h2>

@@ -10,7 +10,7 @@
 .hm-projs{grid-template-columns:repeat(4,1fr)}
 .hm-green,footer,.hm-split li:before{background:var(--earth)!important}
 footer{min-height:0}
-.f-box{background:rgba(60,28,10,.38);grid-template-columns:minmax(0,1fr) auto auto;column-gap:72px}
+.f-box{background:rgba(60,28,10,.38);grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:64px}
 .f-col a{color:#e9cdb8}
 .f-cta{color:var(--earth-d)}
 

@@ -121,6 +121,7 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
       <p class="f-tag">Specialty coffee, fresh pastries and a place to sit.</p></div>
     <div class="f-col"><h4>Jijo</h4><a href="{u()}">Home</a>{cols}</div>
     <div class="f-col"><h4>Menu</h4><a href="{u('menu#espresso')}">Espresso bar</a><a href="{u('menu#brew')}">Brew bar</a><a href="{u('menu#signature')}">Signature drinks</a><a href="{u('menu#tea')}">Tea bar</a><a href="{u('menu#food')}">Something to eat</a></div>
+    <div class="f-col"><h4>Follow</h4><a href="https://www.instagram.com/jijocoffee/" rel="noopener">Instagram</a><a href="https://www.facebook.com/jijocoffee" rel="noopener">Facebook</a></div>
   </div>
   <div class="f-bot"><p>&copy; 2026 {SITE}</p><p class="s">Stonework and installation by <a href="https://marlastone.co.uk" rel="noopener">Marla Stone London</a></p></div>
 </div></footer>

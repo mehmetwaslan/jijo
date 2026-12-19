@@ -4,12 +4,14 @@ import math, random
 
 python3 build.py                 -> builds for a root domain (Cloudflare Pages)
 BASE=/jijo python3 build.py      -> builds for a sub-path preview
-NOINDEX=1 python3 build.py       -> adds noindex (preview builds)
+NOINDEX=1 python3 build.py       -> adds noindex (preview builds); the live site is built without it
 """
 import os, html
 
 BASE = os.environ.get('BASE', '').rstrip('/')
 NOINDEX = os.environ.get('NOINDEX') == '1'
+ORIGIN = 'https://jijocoffee.co.uk'
+SITEMAP = []
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'Jijo Coffee'
 OPENING = 'Opening in London in 2027'
@@ -75,7 +77,11 @@ def brand_img(slug):
 
 def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
     nav = ('<a href="%s"%s>Home</a>' % (u(), ' aria-current="page"' if slug == '' else '')) + ''.join('<a href="%s"%s>%s</a>' % (u(s), ' aria-current="page"' if s == current else '', n) for n, s in NAV)
-    robots = '<meta name="robots" content="noindex">' if NOINDEX else ''
+    noidx = NOINDEX or slug == '404'
+    canon = ORIGIN + '/' + slug
+    robots = '<meta name="robots" content="noindex">' if noidx else f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">'
+    if not noidx:
+        SITEMAP.append(canon)
     head = f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -87,7 +93,7 @@ def page(slug, title, desc, body, hero=None, current=None, extra_head=''):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{u('assets/og.png')}">
+<meta property="og:image" content="{ORIGIN}/assets/og.png">
 <meta name="theme-color" content="#85431E">
 <link rel="icon" href="{u('assets/icon-32.png')}" sizes="32x32">
 <link rel="icon" href="{u('assets/mark.svg')}" type="image/svg+xml">
@@ -425,5 +431,8 @@ page('404', 'Page not found | Jijo Coffee', 'This page could not be found.', f'<
      small_hero('404', 'Nothing brewing here', 'The page you were looking for does not exist.'))
 
 with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
-    f.write('User-agent: *\n' + ('Disallow: /\n' if NOINDEX else 'Allow: /\n'))
+    f.write('User-agent: *\n' + ('Disallow: /\n' if NOINDEX else f'Allow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n'))
+if not NOINDEX:
+    with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{x}</loc></url>\n' for x in SITEMAP) + '</urlset>\n')
 print('built', 'BASE=' + (BASE or '/'), 'noindex' if NOINDEX else 'index')

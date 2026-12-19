@@ -137,7 +137,7 @@ SCRL = '<a class="scrl" href="#main-start" aria-label="Scroll down"><svg viewBox
 
 def small_hero(eyebrow, title, sub, img=None, alt='', pos='50% 50%', strip='', video=None):
     if video:
-        return f'''<div class="hero cover tall full vid"><video autoplay muted loop playsinline preload="metadata" poster="{u(video[1])}" aria-label="{html.escape(alt)}"><source src="{u(video[0])}" type="video/mp4"></video>
+        return f'''<div class="hero cover tall full vid"><video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="{u(video[1])}" aria-label="{html.escape(alt)}"><source src="{u(video[0])}" type="video/mp4"></video>
   <div class="hero-copy"><h1>{title}</h1><p>{sub}</p></div>{strip}{SCRL}
 </div>'''
     if img and exists(img):
@@ -155,7 +155,7 @@ def media(name):
 
 # ---------------------------------------------------------------- home
 home_hero = f'''<div class="hm-hero">
-  <video autoplay muted loop playsinline preload="metadata" poster="{media('hero.jpg')}" aria-hidden="true"><source src="{media('hero.mp4')}" type="video/mp4"></video>
+  <video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="{media('hero.jpg')}" aria-hidden="true"><source src="{media('hero.mp4')}" type="video/mp4"></video>
   <div class="hm-copy mid"><p class="k">SPECIALTY COFFEE &middot; LONDON</p><p class="big">Brewing for the community</p>
   <p class="s">Careful coffee, fresh pastries and a calm room to sit in. {OPENING}</p></div>{SCRL}
 </div>'''
